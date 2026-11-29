@@ -110,12 +110,9 @@
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .star-half-left,
-    .star-half-right,
     .star-layer-back,
     .star-layer-mid,
     .star-layer-front {
-      transform-style: preserve-3d;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
     }
 
@@ -1273,19 +1270,18 @@
 
     /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
-     * 每張照片自動分割為「左頁 + 右頁」形成真正的 V 型對折立體書頁結構
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
-        { stage: '1/5', title: '聖地牙哥起跑', sub: 'San Diego Beach', img: 'wing1.jpg' },
-        { stage: '2/5', title: '牙 ACT4 無限迴轉', sub: 'Tusk ACT4', img: 'wing2.jpg' },
-        { stage: '3/5', title: '雪原的鐵球破壞者', sub: 'Snowfield Battle', img: 'wing3.jpg' },
-        { stage: '4/5', title: '真實的男人世界', sub: 'True Man’s World', img: 'wing4.jpg' },
-        { stage: '5/5', title: '聖人遺體與覺醒', sub: "Saint's Corpse", img: 'wing5.jpg' }
+        { stage: 'STAGE 1', title: '聖地牙哥起跑', sub: 'San Diego Beach', color: '#1E6B52' },
+        { stage: 'STAGE 2', title: '黃金迴轉鐵球', sub: 'Golden Spin', color: '#D4A024' },
+        { stage: 'STAGE 3', title: '聖人遺體之謎', sub: "Saint's Corpse", color: '#C8286B' },
+        { stage: 'STAGE 4', title: 'D4C 愛之列車', sub: 'Love Train', color: '#2B3A67' },
+        { stage: 'STAGE 5', title: '曼哈頓終點線', sub: 'Tusk ACT4', color: '#8C2D19' }
       ];
 
       return `
-        <div class="relative w-full h-[240px] sm:h-[47vh] lg:h-[58vh] rounded-2xl bg-gradient-to-br from-desertSand via-parchment to-desertSand border-2 border-obsidian manga-frame flex flex-col items-center justify-between p-2.5 sm:p-5 overflow-hidden">
+        <div class="relative w-full h-[220px] sm:h-[47vh] lg:h-[58vh] rounded-2xl bg-gradient-to-br from-desertSand via-parchment to-desertSand border-2 border-obsidian manga-frame flex flex-col items-center justify-between p-2.5 sm:p-5 overflow-hidden">
           <div class="w-full flex items-center justify-between gap-1.5 z-20">
             <span class="text-[10px] sm:text-[11px] font-black tracking-wider uppercase text-parchment bg-obsidian px-2 sm:px-3 py-0.5 sm:py-1 rounded-full border border-jojoGold">
               ★ 全套免費特典・360° 互動
@@ -1309,9 +1305,8 @@
           </div>
 
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-0.5 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
-            <div id="star-assembly" class="star-assembly relative w-28 h-32 sm:w-48 sm:h-56 flex items-center justify-center" style="transform: rotateX(12deg) rotateY(${catalog.starRotationY}deg);">
-              <!-- 中央裝訂書脊 -->
-              <div class="absolute w-3 h-32 sm:w-3.5 sm:h-52 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-1.5 sm:py-2">
+            <div id="star-assembly" class="star-assembly relative w-24 h-28 sm:w-44 sm:h-52 flex items-center justify-center" style="transform: rotateX(18deg) rotateY(${catalog.starRotationY}deg);">
+              <div class="absolute w-3 h-28 sm:w-3.5 sm:h-48 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-1.5 sm:py-2">
                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-parchment"></span>
                 <span class="text-[6px] sm:text-[7px] font-black text-obsidian writing-vertical tracking-tighter">SBR</span>
                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-parchment"></span>
@@ -1321,98 +1316,43 @@
                 const baseAngle = wIdx * 72;
                 return `
                   <div
-                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-28 sm:w-44 h-32 sm:h-52"
+                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-24 sm:w-40 h-26 sm:h-44"
                     data-wing-index="${wIdx}"
-                    style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
+                    style="transform: translateY(-50%) rotateY(${baseAngle}deg);"
                   >
-                    <!-- ========== 左頁 (Page Left：顯示圖片左半邊，向內 V 型折起) ========== -->
-                    <div
-                      class="star-half-left absolute top-0 left-0 w-1/2 h-full"
-                      style="transform-origin: left center; transform: rotateY(-18deg); transform-style: preserve-3d;"
-                    >
-                      <!-- 左頁底層 -->
-                      <div
-                        class="star-layer-back absolute inset-0 rounded-l-[2px] bg-[#F4F6F9] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
-                        style="transform: translateZ(0px);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 左頁"
-                          class="w-[200%] max-w-none h-full object-cover object-left select-none pointer-events-none"
-                        />
-                        <div
-                          class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.34) 100%);"
-                        ></div>
+                    <div class="star-layer-back absolute inset-0 rounded-r-lg bg-[#FDF9F0] border border-obsidian/30 p-1.5 sm:p-2.5 shadow-sm overflow-hidden flex flex-col justify-between" style="transform: translateZ(0px);">
+                      <div class="flex items-center justify-between border-b border-obsidian/20 pb-0.5 sm:pb-1">
+                        <span class="font-serif text-[7px] sm:text-[9px] font-black text-obsidian">${alcove.title}</span>
+                        <span class="text-[6px] sm:text-[7px] font-mono font-bold text-tuskMagenta">${alcove.stage}</span>
                       </div>
-
-                      <!-- 左頁中層（拆解紙雕浮凸層） -->
-                      <div
-                        class="star-layer-mid absolute inset-y-2 left-1.5 right-0 overflow-hidden pointer-events-none shadow-md"
-                        style="transform: translateZ(7px); clip-path: polygon(16% 10%, 100% 10%, 100% 90%, 16% 90%);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 左頁浮凸"
-                          class="w-[200%] max-w-none h-full object-cover object-left scale-[1.03] select-none"
-                        />
+                      <div class="space-y-1 sm:space-y-1.5 opacity-45 my-auto">
+                        <div class="h-[1px] bg-obsidian w-full"></div>
+                        <div class="h-[1px] bg-jojoGold w-5/6"></div>
+                        <div class="h-[1px] bg-obsidian w-full"></div>
+                        <div class="h-[1px] bg-steelGreen w-4/5"></div>
                       </div>
-
-                      <!-- 左頁前層（白色書邊外框） -->
-                      <div
-                        class="star-layer-front absolute inset-0 rounded-l-[2px] border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(14px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.3);"
-                      ></div>
+                      <div class="text-[6px] sm:text-[7px] text-mutedInk font-mono flex justify-between">
+                        <span>${alcove.sub}</span>
+                        <span>★0${wIdx + 1}</span>
+                      </div>
                     </div>
 
-                    <!-- ========== 右頁 (Page Right：顯示圖片右半邊，由中線折痕向外V型展開) ========== -->
-                    <div
-                      class="star-half-right absolute top-0 left-1/2 w-1/2 h-full"
-                      style="transform-origin: left center; transform: translateZ(11px) rotateY(18deg); transform-style: preserve-3d;"
-                    >
-                      <!-- 右頁底層 -->
-                      <div
-                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F4F6F9] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
-                        style="transform: translateZ(0px);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 右頁"
-                          class="w-[200%] max-w-none h-full object-cover object-right select-none pointer-events-none"
-                        />
-                        <div
-                          class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.30) 0%, rgba(255,255,255,0.12) 25%, rgba(0,0,0,0.12) 100%);"
-                        ></div>
-                      </div>
+                    <div class="star-layer-mid absolute inset-x-1 bottom-1 h-12 sm:h-24 pointer-events-none flex items-end justify-center" style="transform: translateZ(8px);">
+                      <svg viewBox="0 0 120 60" class="w-full h-full drop-shadow-sm">
+                        <circle cx="88" cy="24" r="14" fill="none" stroke="${alcove.color}" stroke-width="2" stroke-dasharray="3 2"/>
+                        <circle cx="88" cy="24" r="7" fill="${alcove.color}" opacity="0.25"/>
+                        <path d="M16,56 L22,38 L34,34 L44,20 L52,24 L48,36 L64,38 L70,56 L62,56 L58,44 L34,44 L26,56 Z" fill="#121015"/>
+                        <circle cx="43" cy="14" r="4.5" fill="#D4A024" stroke="#121015" stroke-width="1.2"/>
+                      </svg>
+                    </div>
 
-                      <!-- 右頁中層（拆解紙雕浮凸層） -->
-                      <div
-                        class="star-layer-mid absolute inset-y-2 right-1.5 left-0 overflow-hidden pointer-events-none shadow-md"
-                        style="transform: translateZ(7px); clip-path: polygon(0% 10%, 84% 10%, 84% 90%, 0% 90%);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 右頁浮凸"
-                          class="w-[200%] max-w-none h-full object-cover object-right scale-[1.03] select-none"
-                        />
-                      </div>
-
-                      <!-- 右頁前層（白色書邊外框＋右下頁碼） -->
-                      <div
-                        class="star-layer-front absolute inset-0 rounded-r-md border-y-[6px] border-r-[6px] sm:border-y-[10px] sm:border-r-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(14px); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
-                      >
-                        <span class="absolute bottom-1 right-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                          ${alcove.stage}
-                        </span>
-                      </div>
+                    <div class="star-layer-front absolute inset-0 rounded-r-lg border-[5px] sm:border-[9px] border-white shadow-md pointer-events-none" style="transform: translateZ(16px); box-shadow: inset 0 0 0 1.5px #121015, 0 4px 10px rgba(0,0,0,0.12);">
+                      <div class="w-full h-full border-t-[3px] sm:border-t-[5px] border-jojoGold/80 rounded-sm"></div>
                     </div>
                   </div>
                 `;
               }).join('')}
 
-              <!-- 底部朱砂紅綁帶 -->
               <svg viewBox="0 0 220 70" class="absolute -bottom-7 sm:-bottom-9 w-36 sm:w-64 h-10 sm:h-16 pointer-events-none z-30 overflow-visible">
                 <path d="M110,12 C95,38 55,62 18,54" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
                 <path d="M110,12 C125,40 165,56 204,44" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
@@ -1765,20 +1705,10 @@
 
     function toggleStarOpen() {
       catalog.starOpenAngle = catalog.starOpenAngle === 72 ? 6 : 72;
-      const isClosed = catalog.starOpenAngle === 6;
       const wings = document.querySelectorAll('.star-wing');
-      const leftHalves = document.querySelectorAll('.star-half-left');
-      const rightHalves = document.querySelectorAll('.star-half-right');
-
       wings.forEach((wing, idx) => {
         const angle = idx * catalog.starOpenAngle;
         wing.style.transform = `translateY(-50%) rotateY(${angle}deg)`;
-      });
-      leftHalves.forEach(el => {
-        el.style.transform = isClosed ? 'rotateY(-2deg)' : 'rotateY(-18deg)';
-      });
-      rightHalves.forEach(el => {
-        el.style.transform = isClosed ? 'translateZ(1px) rotateY(2deg)' : 'translateZ(11px) rotateY(18deg)';
       });
     }
 
@@ -1788,16 +1718,16 @@
       const mids = document.querySelectorAll('.star-layer-mid');
       const fronts = document.querySelectorAll('.star-layer-front');
 
-      backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-14px' : '0px'})`; });
-      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '7px'})`; });
-      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '44px' : '14px'})`; });
+      backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-15px' : '0px'})`; });
+      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '8px'})`; });
+      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '45px' : '16px'})`; });
     }
 
     function rotateStarToWing(wingIdx) {
       catalog.starRotationY = -(wingIdx * 72) - 18;
       const assembly = document.getElementById('star-assembly');
       if (assembly) {
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(18deg) rotateY(${catalog.starRotationY}deg)`;
       }
     }
 
@@ -1821,7 +1751,7 @@
         if (!spinning) return;
         const delta = e.clientX - startX;
         catalog.starRotationY = baseRot + delta * 0.65;
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(18deg) rotateY(${catalog.starRotationY}deg)`;
       });
 
       window.addEventListener('pointerup', () => {
