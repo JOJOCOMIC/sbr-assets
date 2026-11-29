@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JOJO的奇妙冒險 第七部：飆馬野郎 STEEL BALL RUN — 愛藏版預購暨「黃金迴轉 3D 五角立體卡」特典展演</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC, Noto Sans TC & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -97,7 +98,7 @@
       cursor: grabbing;
     }
 
-    /* 3D Star Carousel Card Stage & V-Fold Wing Transforms */
+    /* 3D Star Carousel Card Stage & CSS 3D Wing Transforms */
     .star-stage {
       perspective: 1150px;
     }
@@ -110,10 +111,10 @@
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .star-page-left,
-    .star-page-right {
-      transform-style: preserve-3d;
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    .star-layer-back,
+    .star-layer-mid,
+    .star-layer-front {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
     }
 
     .manga-frame {
@@ -140,6 +141,15 @@
 </head>
 <body class="manga-paper-bg antialiased selection:bg-tuskMagenta selection:text-white">
 
+  <!-- Hidden File Input for Baking User's Local Photo into Standalone HTML -->
+  <input
+    id="stage1-bake-input"
+    type="file"
+    accept="image/*"
+    class="hidden"
+    onchange="handleStage1BakeAndExport(event)"
+  />
+
   <!-- Decorative Background Golden Ratio Spiral Watermark -->
   <svg class="fixed -right-32 -bottom-32 w-[520px] h-[520px] text-jojoGold/10 pointer-events-none z-0 animate-golden-spin" viewBox="0 0 200 200" fill="none">
     <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
@@ -147,7 +157,7 @@
     <polygon points="100,12 126,74 192,78 140,120 156,184 100,148 44,184 60,120 8,78 74,74" stroke="currentColor" stroke-width="0.9"/>
   </svg>
 
-  <!-- Top Navigation Header -->
+  <!-- Top Navigation Header: Brand Title, Main Page Tabs (分頁一 / 分頁二), Scroll Switcher & Bag -->
   <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-7 py-2.5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
     <div class="flex items-center gap-2 pointer-events-auto bg-obsidian text-parchment px-3.5 py-1.5 sm:py-2 rounded-full border-2 border-jojoGold shadow-md">
       <span class="w-2 h-2 rounded-full bg-tuskMagenta animate-ping"></span>
@@ -155,7 +165,7 @@
       <span class="hidden 2xl:inline-block text-[11px] text-parchment/75 border-l border-parchment/20 pl-2 tracking-widest font-bold">STEEL BALL RUN</span>
     </div>
 
-    <!-- Primary Page Tabs -->
+    <!-- Primary Page Tabs: 分頁一 (預購巡禮) & 分頁二 (GO! GO! GO! GOLD! GOLD!) -->
     <nav class="pointer-events-auto flex items-center bg-obsidian/95 backdrop-blur-md p-1 rounded-full border-2 border-jojoGold shadow-md" aria-label="主分頁切換">
       <button
         id="tab-btn-1"
@@ -215,7 +225,9 @@
   <!-- ==================== TAB 1: HORIZONTAL EXHIBITION & PRE-ORDER ==================== -->
   <div id="page-tab-1" class="w-full h-full">
     <main id="viewport" class="relative w-screen h-screen overflow-hidden grab-cursor z-10">
-      <div id="track" class="h-full flex items-center will-change-transform"></div>
+      <div id="track" class="h-full flex items-center will-change-transform">
+        <!-- 5 Chapters dynamically rendered by JavaScript -->
+      </div>
     </main>
 
     <!-- Floating Scroll Direction Cue Pill -->
@@ -521,7 +533,7 @@
               完成拍攝或上傳黃金比例圖片後立即顯示
             </h3>
             <p class="text-xs text-mutedInk">
-              解鎖後可與全套預購優惠疊加使用（全套愛藏版再折 HK$ 120，最低 HK$ 1,560 入手全 24 卷＋3D 立體卡）。
+              解鎖後可與早鳥預購優惠疊加使用（全套愛藏版再折 HK$ 120，最低 HK$ 1,560 入手全 24 卷＋3D 立體卡）。
             </p>
           </div>
 
@@ -650,7 +662,7 @@
 
       <div class="pt-3 border-t-2 border-obsidian/15 space-y-2.5">
         <div class="flex items-center justify-between text-xs text-mutedInk">
-          <span>已套用預購及活動總折扣</span>
+          <span>已套用早鳥及活動總折扣</span>
           <span class="text-steelGreen font-bold" id="cart-savings-text">已省下 HK$ 360</span>
         </div>
         <div class="flex items-center justify-between">
@@ -660,7 +672,7 @@
 
         <div id="checkout-feedback" class="hidden rounded-xl bg-obsidian text-parchment p-3.5 text-xs leading-relaxed border-2 border-jojoGold">
           <p class="font-serif text-sm font-black text-jojoGold mb-1">「確定了！這就是通往黃金迴轉的最近捷徑！」</p>
-          <p id="checkout-feedback-text">您的預購訂單已成功鎖定全套典藏名額與特典資格。</p>
+          <p id="checkout-feedback-text">您的預購訂單已成功鎖定早鳥名額與特典資格。</p>
         </div>
 
         <button
@@ -668,7 +680,7 @@
           onclick="handleCheckout()"
           class="w-full py-3.5 rounded-full bg-tuskMagenta hover:bg-obsidian text-white text-sm font-black tracking-widest transition-colors shadow-lg border-2 border-obsidian"
         >
-          鎖定預購席次並結帳 →
+          鎖定早鳥預購席次並結帳 →
         </button>
       </div>
     </div>
@@ -677,6 +689,7 @@
   <script>
     /**
      * Self-Contained Minimalist Geometric Steel Ball Run Desert SVG Data URL
+     * Ensures 100% reliable rendering out-of-the-box with zero external URL dependency
      */
     const DEFAULT_STAGE1_DATA_URL = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
@@ -694,16 +707,22 @@
             <stop offset="100%" stop-color="#24292E"/>
           </radialGradient>
         </defs>
+        <!-- Sky -->
         <rect width="1200" height="420" fill="#3B6AA0"/>
+        <!-- Distant Mesas -->
         <polygon points="75,345 100,250 112,175 128,175 140,250 165,330 185,235 202,235 220,335" fill="#7D6B7D"/>
+        <!-- Right Sandstone Cliff -->
         <polygon points="625,355 720,275 840,260 925,205 945,0 1200,0 1200,450 625,355" fill="#D5BC94"/>
         <polygon points="945,0 1200,0 1200,340 1070,220 960,115" fill="#C4A67A"/>
+        <!-- Desert Slope -->
         <polygon points="0,335 1200,335 1200,800 0,800" fill="#E3B16E"/>
         <polygon points="0,425 630,345 1200,420 1200,800 0,800" fill="#DC9E56"/>
+        <!-- Dust Trail -->
         <polygon points="455,515 462,495 468,512 462,528" fill="#5D473A"/>
         <polygon points="488,512 494,502 500,512 494,522" fill="#5D473A"/>
         <polygon points="516,513 521,505 526,513 521,521" fill="#5D473A"/>
         <circle cx="545" cy="513" r="3" fill="#5D473A"/>
+        <!-- Johnny Joestar & Slow Dancer (Left) -->
         <g transform="translate(185, 455)">
           <polygon points="55,155 40,220 48,225 75,165" fill="#8C969E"/>
           <polygon points="75,160 66,245 75,248 92,165" fill="#6E7781"/>
@@ -713,39 +732,54 @@
           <circle cx="104" cy="116" r="7" fill="#1F2328"/>
           <circle cx="96" cy="146" r="9" fill="#1F2328"/>
           <circle cx="126" cy="134" r="6" fill="#1F2328"/>
+          <!-- Tail -->
           <polygon points="55,102 38,52 68,18 98,24 68,58 76,105" fill="#E6EDF3"/>
+          <!-- Johnny Blue/White Outfit -->
           <polygon points="72,62 115,52 130,85 88,96" fill="#2A4B8D"/>
           <polygon points="82,66 108,60 114,76 88,82" fill="#FFFFFF"/>
           <polygon points="102,38 126,34 134,54 108,58" fill="#D4A024"/>
           <polygon points="122,74 152,82 146,106 118,98" fill="#A63A3A"/>
         </g>
+        <!-- Gyro Zeppeli & Valkyrie #36 (Right) -->
         <g transform="translate(600, 125)">
+          <!-- Flowing Green Cape -->
           <polygon points="120,105 170,22 285,0 385,36 335,76 375,102 275,112 195,148" fill="#517A5A"/>
           <polygon points="145,112 225,52 330,44 275,92 185,132" fill="#3D5E45"/>
+          <!-- Black Horse Valkyrie -->
           <polygon points="115,315 245,255 375,270 435,235 555,215 570,245 455,295 365,375 235,365 145,355" fill="#2D2322"/>
+          <!-- Horse Head & Neck -->
           <polygon points="115,315 100,255 128,238 145,252 168,285" fill="#2D2322"/>
+          <!-- Front Legs -->
           <polygon points="155,350 95,485 78,492 108,492 182,358" fill="#2D2322"/>
           <polygon points="195,355 155,515 140,522 168,522 222,360" fill="#2D2322"/>
+          <!-- Saddle & #36 Cloth -->
           <polygon points="195,250 285,235 315,285 215,305" fill="#8C6239"/>
           <polygon points="245,305 335,295 345,360 265,375" fill="#2B5B44"/>
           <text x="275" y="352" fill="#C9D1D9" font-family="Inter, sans-serif" font-weight="900" font-size="32" transform="rotate(-14 275 352)">36</text>
+          <!-- Gyro Purple Body & Hat -->
           <polygon points="140,185 215,155 245,235 175,255" fill="#4B2E59"/>
           <polygon points="105,155 155,115 210,128 185,165" fill="#517A5A"/>
+          <!-- Gold & Silver Steel Balls -->
           <circle cx="255" cy="245" r="28" fill="url(#goldSphere)" stroke="#24292E" stroke-width="1.5"/>
           <circle cx="300" cy="205" r="30" fill="url(#silverSphere)" stroke="#24292E" stroke-width="1.5"/>
         </g>
       </svg>
     `);
 
+    // Check if user previously saved a custom Stage 1 photo in localStorage
+    let customStage1Image = null;
+    try {
+      customStage1Image = localStorage.getItem('sbr_custom_stage1_base64');
+    } catch (e) {}
+
     /**
      * Product Catalog & Pricing Configuration (HKD)
-     * Strictly single official box-set bundle + 3D Star Pop-Up Card (no extra VIP steel ball set)
      */
     const catalog = {
       bundles: [
         {
           id: 'full-set-standard',
-          badge: '官方全套直購・限時優惠',
+          badge: '最受歡迎・全套直購',
           title: '《飆馬野郎》全套 1–24 卷愛藏典藏盒裝版',
           subtitle: '贈「黃金迴轉・360° 五角立體星書卡」非賣品特典',
           originalPrice: 2040,
@@ -755,6 +789,20 @@
             '繁體中文全新精譯愛藏版 全 24 卷（高磅數雪銅彩頁還原）',
             '專屬北美大陸地圖燙金雙層書盒（上・下兩函）',
             '【全套限定贈品】「黃金迴轉・360° 五角立體星書卡」乙座（價值 HK$ 320）'
+          ]
+        },
+        {
+          id: 'early-bird-vip',
+          badge: '早鳥限量 500 套・額外加贈鐵球吊飾',
+          title: '《飆馬野郎》早鳥首刷豪華全套組',
+          subtitle: '贈「3D 五角立體星書卡」＋「傑洛合金鐵球鎮紙」',
+          originalPrice: 2380,
+          promoPrice: 1880,
+          includesFree3DCard: true,
+          perks: [
+            '包含全套 1–24 卷愛藏版雙書盒 ＋ 免費「360° 五角立體星書卡」',
+            '【早鳥加碼】1:1 黃銅雕刻「傑洛・齊貝林 迴轉鐵球」金屬鎮紙',
+            '【早鳥加碼】荒木飛呂彥複製簽名燙金明信片組（5 張）'
           ]
         }
       ],
@@ -820,12 +868,13 @@
         scriptCaption: '【旁白分鏡】1890 年，人類史上首場橫越北美大陸 6,000 公里的賽馬大賽「SBR」鳴槍起跑！下半身癱瘓的前天才騎師喬尼・喬斯達，觸碰到神秘男子傑洛・齊貝林旋轉鐵球的瞬間——奇蹟的「黃金迴轉」開始轉動！',
         description: '繁體中文版全套 24 卷重新校譯愛藏盒裝，完整還原雜誌連載彩頁與高磅數無酸紙質。凡預購全套典藏組，立即免費獲贈獨家開發「黃金迴轉・360° 五角立體星書卡」！',
         medium: '全 24 卷愛藏盒裝 ＋ 360° 五角立體星書卡特典',
-        year: '全套預購現折 HK$ 360（限時開跑）',
+        year: '早鳥預購現折 HK$ 360（限時開跑）',
         concept: '由左至右滑動，體驗 6,000 公里預購巡禮',
-        image: DEFAULT_STAGE1_DATA_URL,
+        image: customStage1Image || DEFAULT_STAGE1_DATA_URL,
+        allowBakeExport: true,
         fallbackBg: 'E3B16E',
         fallbackText: 'STEEL BALL RUN STAGE 01',
-        accentNote: '全套預購優惠價 HK$ 1,680（原價 HK$ 2,040）'
+        accentNote: '早鳥預購優惠價 HK$ 1,680 起（原價 HK$ 2,040）'
       },
       {
         id: 'STAGE 02',
@@ -839,22 +888,22 @@
         description: '專為《飆馬野郎》全套預購讀者打造的收藏級立體紙雕！平放時如同一本精裝樂章小書，解開紅繩展開後即化為五角星形微縮劇場，五個星角分別重現《SBR》五大傳奇戰役。',
         medium: '320gsm 特種棉質藝術紙 / 0.2mm 雷射三層雕花 / 手工穿繩',
         year: '購買「全套 24 卷典藏組」免費附贈（不單獨販售）',
-        concept: '互動預覽：可開合星翼、調整書頁折角、360° 旋轉',
+        concept: '互動預覽：可開合星翼、拆解三層景深、360° 旋轉',
         accentNote: '點擊左側立體星書模型，親自操作「黃金迴轉」展開機關'
       },
       {
         id: 'STAGE 03',
         type: 'promo-tiers',
-        tag: '第參站・官方全套典藏預購方案',
+        tag: '第參站・限時預購優惠方案',
         sfx: 'バァーン！！',
-        verticalLabel: '全套特典',
-        title: '「我選擇這條路！」全套 1–24 卷愛藏盒裝預購方案',
-        subtitle: 'OFFICIAL COMPLETE BOX SET & 3D POP-UP CARD OFFER',
-        scriptCaption: '【法尼・瓦倫泰】「吾心吾行澄如明鏡，所作所為皆屬正義——現在下訂全套愛藏版，不僅享直降 HK$ 360 優惠，更能將聖人級『3D 五角立體星書卡』納入囊中！」',
-        description: '一口氣完整收藏《飆馬野郎》全套 24 卷繁中愛藏版與獨家限定 3D 五角立體星書卡，亦可搭配分頁二「GO! GO! GO! GOLD! GOLD!」黃金比例攝影活動再折 HK$ 120。',
-        medium: '全套 24 卷愛藏盒裝 ＋ 免費贈送 360° 五角立體星書卡',
-        year: '全套預購價 HK$ 1,680（原價 HK$ 2,040）',
-        concept: '支援一鍵加入行囊，全套訂單享香港／台灣免運費',
+        verticalLabel: '早鳥特典',
+        title: '「我選擇這條路！」三大預購方案與早鳥限時折扣',
+        subtitle: 'EARLY BIRD DISCOUNTS & COLLECTOR BUNDLE OFFERS',
+        scriptCaption: '【法尼・瓦倫泰】「吾心吾行澄如明鏡，所作所為皆屬正義——現在下訂全套愛藏版，不僅享早鳥直降優惠，更能將聖人級『3D 五角立體星書卡』納入囊中！」',
+        description: '無論您是想一口氣收藏全套 24 卷與限定 3D 立體卡的資深替身使者，還是想從第一卷開始逐冊重溫經典，我們都為您準備了專屬預購禮遇。',
+        medium: '全套直購現省 HK$ 360 ｜ 早鳥豪華版加贈黃銅鐵球鎮紙',
+        year: '早鳥優惠倒數中・數量有限售完即止',
+        concept: '支援一鍵加入購物袋，自由搭配套裝或單冊',
         accentNote: '全套訂單均享香港／台灣順豐速運免運費禮遇'
       },
       {
@@ -881,9 +930,9 @@
         title: '「第 5 堂課就是這個了——謝謝你，傑洛。」即刻鎖定您的典藏套組',
         subtitle: 'FINAL STAGE — CLAIM YOUR COLLECTOR BOX SET & 3D STAR CARD',
         scriptCaption: '【終章旁白】「跨越 6,000 公里的風沙與淚水，這場名為《飆馬野郎》的冒險永不落幕。現在就點擊下方按鈕，將全套 24 卷與『黃金迴轉 3D 五角立體卡』帶回您的書架！」',
-        description: '預購期間下單享全套直降 HK$ 360 優惠，搭配「GO! GO! GO! GOLD! GOLD!」折扣碼再折 HK$ 120（最低 HK$ 1,560 入手）。所有套裝皆採用防撞氣柱箱與防水牛皮紙雙重加固包裝。',
+        description: '早鳥預購期間下單，享最高 HK$ 500 組合折扣與優先發貨權。所有套裝皆採用防撞氣柱箱與防水牛皮紙雙重加固包裝，確保書盒八角尖尖完美送達。',
         medium: '全套 24 卷 ＋ 3D 五角立體星書卡 ＋ 順豐保價配送',
-        year: '立即結帳鎖定典藏盒裝名額',
+        year: '立即結帳鎖定首刷限量編號',
         concept: '感謝您的巡禮，歡迎切換上方「GO! GO! GO! GOLD! GOLD!」參與黃金比例攝影領取額外折扣碼',
         image: 'https://i.ebayimg.com/images/g/T~cAAOSwFLZnLhzf/s-l1600.png',
         imageFitClass: 'object-contain bg-white p-4 sm:p-6',
@@ -892,6 +941,69 @@
         accentNote: '全站滿 HK$ 500 即享香港／台灣免運費'
       }
     ];
+
+    /**
+     * One-Click Local Photo Base64 Baker & Standalone HTML Downloader
+     */
+    function triggerStage1PhotoBake(event) {
+      event.stopPropagation();
+      document.getElementById('stage1-bake-input').click();
+    }
+
+    function handleStage1BakeAndExport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          // Optimize resolution (max 1400px width) to keep standalone HTML fast & crisp
+          const maxW = 1400;
+          let targetW = img.width;
+          let targetH = img.height;
+          if (targetW > maxW) {
+            targetH = Math.round((targetH * maxW) / targetW);
+            targetW = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          const bakedDataUrl = canvas.toDataURL('image/jpeg', 0.88);
+          exhibitionItems[0].image = bakedDataUrl;
+
+          try {
+            localStorage.setItem('sbr_custom_stage1_base64', bakedDataUrl);
+          } catch (err) {}
+
+          buildGallery();
+          scrollToSection(0, true);
+
+          // Export standalone HTML file with the baked Base64 image embedded inside
+          setTimeout(() => {
+            const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const bakedHtml = rawHtml.replace(
+              /let customStage1Image = null;/,
+              `let customStage1Image = ${JSON.stringify(bakedDataUrl)};`
+            );
+            const blob = new Blob([bakedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'SteelBallRun-Standalone-Embedded.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+          }, 200);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
     // Core Horizontal Inertia Scroll State
     const state = {
@@ -1230,47 +1342,44 @@
     }
 
     /**
-     * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02 — Clean V-Fold GitHub Repo Edition)
+     * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
-        { stage: 'STAGE 01', title: '聖地牙哥起跑', img: './images/wing1.jpg' },
-        { stage: 'STAGE 02', title: '真實的男人世界', img: './images/wing2.jpg' },
-        { stage: 'STAGE 03', title: '暴風雪追蹤戰', img: './images/wing3.jpg' },
-        { stage: 'STAGE 04', title: '聖人遺體的指引', img: './images/wing4.jpg' },
-        { stage: 'STAGE 05', title: '無限迴轉・牙 ACT4', img: './images/wing5.jpg' }
+        { stage: 'STAGE 1', title: '聖地牙哥起跑', sub: 'San Diego Beach', color: '#1E6B52' },
+        { stage: 'STAGE 2', title: '黃金迴轉鐵球', sub: 'Golden Spin', color: '#D4A024' },
+        { stage: 'STAGE 3', title: '聖人遺體之謎', sub: "Saint's Corpse", color: '#C8286B' },
+        { stage: 'STAGE 4', title: 'D4C 愛之列車', sub: 'Love Train', color: '#2B3A67' },
+        { stage: 'STAGE 5', title: '曼哈頓終點線', sub: 'Tusk ACT4', color: '#8C2D19' }
       ];
 
       return `
-        <div class="relative w-full h-[41vh] sm:h-[49vh] lg:h-[59vh] rounded-2xl bg-gradient-to-br from-[#19161E] via-[#24202B] to-[#121015] border-2 border-obsidian manga-frame-gold flex flex-col items-center justify-between p-3.5 sm:p-5 overflow-hidden">
-          <!-- Top Controls Bar -->
-          <div class="w-full flex items-center justify-between gap-2 z-20">
-            <span class="text-[11px] font-black tracking-wider uppercase text-obsidian bg-jojoGold px-3 py-1 rounded-full shadow-sm">
-              ★ 全套限定特典・360° 實物立體星書卡
+        <div class="relative w-full h-[39vh] sm:h-[47vh] lg:h-[58vh] rounded-2xl bg-gradient-to-br from-desertSand via-parchment to-desertSand border-2 border-obsidian manga-frame flex flex-col items-center justify-between p-4 sm:p-5 overflow-hidden">
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 z-20">
+            <span class="text-[11px] font-black tracking-wider uppercase text-parchment bg-obsidian px-3 py-1 rounded-full border border-jojoGold">
+              ★ 全套免費特典・360° 互動預覽
             </span>
             <div class="flex items-center gap-1.5">
               <button
                 type="button"
                 onclick="toggleStarOpen()"
-                class="px-3 py-1 rounded-full bg-steelGreen text-white hover:bg-jojoGold hover:text-obsidian text-[11px] font-bold transition-colors"
+                class="px-3 py-1 rounded-full bg-steelGreen text-white hover:bg-obsidian text-xs font-bold transition-colors shadow-sm"
               >
                 收合 / 展開星翼
               </button>
               <button
                 type="button"
                 onclick="toggleStarExplode()"
-                class="px-3 py-1 rounded-full bg-parchment/15 hover:bg-jojoGold text-parchment hover:text-obsidian border border-jojoGold/50 text-[11px] font-bold transition-colors"
+                class="px-3 py-1 rounded-full bg-jojoGold hover:bg-tuskMagenta text-obsidian hover:text-white border border-obsidian text-xs font-bold transition-colors"
               >
-                調整書頁折角
+                拆解三層紙雕
               </button>
             </div>
           </div>
 
-          <!-- Interactive 3D Star Carousel Stage -->
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-1 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
-            <div id="star-assembly" class="star-assembly relative w-44 h-52 sm:w-52 sm:h-60 flex items-center justify-center" style="transform: rotateX(10deg) rotateY(${catalog.starRotationY}deg);">
-              <!-- Central Spine -->
-              <div class="absolute w-3 h-48 sm:h-56 bg-gradient-to-r from-[#8C2D19] via-jojoGold to-[#8C2D19] border border-obsidian rounded-sm shadow-lg z-20 flex flex-col items-center justify-between py-2">
+            <div id="star-assembly" class="star-assembly relative w-36 h-44 sm:w-44 sm:h-52 flex items-center justify-center" style="transform: rotateX(18deg) rotateY(${catalog.starRotationY}deg);">
+              <div class="absolute w-3.5 h-40 sm:h-48 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-parchment"></span>
                 <span class="text-[7px] font-black text-obsidian writing-vertical tracking-tighter">SBR</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-parchment"></span>
@@ -1280,37 +1389,61 @@
                 const baseAngle = wIdx * 72;
                 return `
                   <div
-                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-40 sm:w-48 h-48 sm:h-56 flex"
+                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-32 sm:w-40 h-36 sm:h-44"
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg);"
                   >
-                    <!-- Left Folded Page Half -->
-                    <div class="star-page-left relative w-1/2 h-full overflow-hidden rounded-l-md border-y-[6px] border-l-[6px] border-[#EAEFF5] bg-[#EAEFF5] shadow-md" style="transform-origin: right center; transform: rotateY(14deg);">
-                      <img src="${alcove.img}" alt="${alcove.title}" class="w-[200%] max-w-none h-full object-cover object-left" />
-                      <div class="pointer-events-none absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-black/25 to-transparent"></div>
+                    <div class="star-layer-back absolute inset-0 rounded-r-lg bg-[#FDF9F0] border border-obsidian/30 p-2.5 shadow-sm overflow-hidden flex flex-col justify-between" style="transform: translateZ(0px);">
+                      <div class="flex items-center justify-between border-b border-obsidian/20 pb-1">
+                        <span class="font-serif text-[8px] sm:text-[9px] font-black text-obsidian">${alcove.title}</span>
+                        <span class="text-[7px] font-mono font-bold text-tuskMagenta">${alcove.stage}</span>
+                      </div>
+                      <div class="space-y-1.5 opacity-45 my-auto">
+                        <div class="h-[1px] bg-obsidian w-full"></div>
+                        <div class="h-[1px] bg-jojoGold w-5/6"></div>
+                        <div class="h-[1px] bg-obsidian w-full"></div>
+                        <div class="h-[1px] bg-steelGreen w-4/5"></div>
+                        <div class="h-[1px] bg-obsidian w-full"></div>
+                      </div>
+                      <div class="text-[7px] text-mutedInk font-mono flex justify-between">
+                        <span>${alcove.sub}</span>
+                        <span>★0${wIdx + 1}</span>
+                      </div>
                     </div>
 
-                    <!-- Right Folded Page Half -->
-                    <div class="star-page-right relative w-1/2 h-full overflow-hidden rounded-r-md border-y-[6px] border-r-[6px] border-[#EAEFF5] bg-[#EAEFF5] shadow-md" style="transform-origin: left center; transform: rotateY(-14deg);">
-                      <img src="${alcove.img}" alt="${alcove.title}" class="w-[200%] max-w-none h-full object-cover object-right -translate-x-1/2" />
-                      <div class="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/20 to-transparent"></div>
+                    <div class="star-layer-mid absolute inset-x-1 bottom-1 h-20 sm:h-24 pointer-events-none flex items-end justify-center" style="transform: translateZ(8px);">
+                      <svg viewBox="0 0 120 60" class="w-full h-full drop-shadow-sm">
+                        <circle cx="88" cy="24" r="14" fill="none" stroke="${alcove.color}" stroke-width="2" stroke-dasharray="3 2"/>
+                        <circle cx="88" cy="24" r="7" fill="${alcove.color}" opacity="0.25"/>
+                        <path d="M16,56 L22,38 L34,34 L44,20 L52,24 L48,36 L64,38 L70,56 L62,56 L58,44 L34,44 L26,56 Z" fill="#121015"/>
+                        <circle cx="43" cy="14" r="4.5" fill="#D4A024" stroke="#121015" stroke-width="1.2"/>
+                      </svg>
+                    </div>
+
+                    <div class="star-layer-front absolute inset-0 rounded-r-lg border-[7px] sm:border-[9px] border-white shadow-md pointer-events-none" style="transform: translateZ(16px); box-shadow: inset 0 0 0 1.5px #121015, 0 4px 10px rgba(0,0,0,0.12);">
+                      <div class="w-full h-full border-t-[5px] border-jojoGold/80 rounded-sm"></div>
                     </div>
                   </div>
                 `;
               }).join('')}
+
+              <svg viewBox="0 0 220 70" class="absolute -bottom-10 w-52 sm:w-64 h-16 pointer-events-none z-30 overflow-visible">
+                <path d="M110,12 C95,38 55,62 18,54" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
+                <path d="M110,12 C125,40 165,56 204,44" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
+                <circle cx="110" cy="12" r="4" fill="#D4A024" stroke="#121015" stroke-width="1.2"/>
+              </svg>
             </div>
           </div>
 
-          <!-- Bottom Wing Switcher -->
-          <div class="w-full flex items-center justify-between gap-2 pt-2 border-t border-parchment/15 text-[11px] font-bold text-parchment/90 z-20">
-            <span>左右拖曳旋轉 360° 檢視實物五幕場景</span>
+          <div class="w-full flex items-center justify-between gap-2 pt-2 border-t border-obsidian/15 text-[11px] font-bold text-obsidian z-20">
+            <span>左右拖曳旋轉 360° 檢視五角星芒</span>
             <div class="flex items-center gap-1">
               ${[1, 2, 3, 4, 5].map((num, idx) => `
                 <button
                   type="button"
                   onclick="rotateStarToWing(${idx})"
-                  class="w-6 h-6 rounded-full bg-jojoGold hover:bg-tuskMagenta text-obsidian hover:text-white font-serif font-black text-[11px] transition-colors shadow-sm"
-                  title="旋轉檢視第 ${num} 幕實物場景"
+                  class="w-6 h-6 rounded-full bg-obsidian hover:bg-tuskMagenta text-jojoGold hover:text-white font-serif font-black text-[11px] transition-colors"
+                  title="切換至第 ${num} 星翼名場面"
                 >${num}</button>
               `).join('')}
             </div>
@@ -1320,47 +1453,48 @@
     }
 
     /**
-     * Render Official Complete Box Set Offer Card (Stage 03 — Single Official Offer Only)
+     * Render Promotion Tiers Comparison Cards (Stage 03)
      */
     function renderPromoTiersShowcase() {
-      const bundle = catalog.bundles[0];
       return `
-        <div class="w-full max-w-xl mx-auto">
-          <div class="rounded-2xl bg-parchment border-2 border-obsidian manga-frame-gold p-5 sm:p-7 flex flex-col justify-between gap-5 relative">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span class="px-3 py-1 rounded-full text-xs font-black bg-steelGreen text-white">
-                  ${bundle.badge}
-                </span>
-                <span class="text-xs font-black text-tuskMagenta bg-tuskMagenta/10 px-3 py-1 rounded-full">★ 含免費 3D 五角立體星書卡</span>
-              </div>
-              <h3 class="font-serif text-xl sm:text-2xl font-black text-obsidian leading-snug">${bundle.title}</h3>
-              <p class="text-xs sm:text-sm font-bold text-steelGreen mt-1">${bundle.subtitle}</p>
-
-              <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-obsidian/85">
-                ${bundle.perks.map(p => `
-                  <li class="flex items-start gap-2.5">
-                    <span class="text-jojoGold font-black mt-0.5">★</span>
-                    <span>${p}</span>
-                  </li>
-                `).join('')}
-              </ul>
-            </div>
-
-            <div class="pt-4 border-t border-obsidian/15 flex flex-wrap items-center justify-between gap-3">
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          ${catalog.bundles.map((bundle, idx) => `
+            <div class="rounded-2xl bg-parchment border-2 border-obsidian ${idx === 1 ? 'manga-frame-gold' : 'manga-frame'} p-5 flex flex-col justify-between gap-4 relative">
               <div>
-                <span class="text-xs text-mutedInk line-through block">原價 HK$ ${bundle.originalPrice.toLocaleString()}</span>
-                <span class="font-serif text-2xl sm:text-3xl font-black text-tuskMagenta">HK$ ${bundle.promoPrice.toLocaleString()}</span>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${idx === 1 ? 'bg-tuskMagenta text-white' : 'bg-steelGreen text-white'}">
+                    ${bundle.badge}
+                  </span>
+                  <span class="text-[11px] font-black text-tuskMagenta">含免費 3D 立體卡</span>
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-black text-obsidian leading-snug">${bundle.title}</h3>
+                <p class="text-xs font-bold text-steelGreen mt-1">${bundle.subtitle}</p>
+
+                <ul class="mt-3.5 space-y-2 text-xs text-obsidian/85">
+                  ${bundle.perks.map(p => `
+                    <li class="flex items-start gap-2">
+                      <span class="text-jojoGold font-black mt-0.5">★</span>
+                      <span>${p}</span>
+                    </li>
+                  `).join('')}
+                </ul>
               </div>
-              <button
-                type="button"
-                onclick="addBundleToCart('${bundle.id}')"
-                class="px-5 py-3 rounded-full bg-obsidian hover:bg-tuskMagenta text-jojoGold hover:text-white text-xs sm:text-sm font-black tracking-wider transition-colors border-2 border-obsidian shadow-sm"
-              >
-                加入預購行囊 +
-              </button>
+
+              <div class="pt-3 border-t border-obsidian/15 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-mutedInk line-through block">原價 HK$ ${bundle.originalPrice.toLocaleString()}</span>
+                  <span class="font-serif text-xl sm:text-2xl font-black text-tuskMagenta">HK$ ${bundle.promoPrice.toLocaleString()}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="addBundleToCart('${bundle.id}')"
+                  class="px-4 py-2.5 rounded-full bg-obsidian hover:bg-tuskMagenta text-jojoGold hover:text-white text-xs font-black tracking-wider transition-colors border border-obsidian shadow-sm"
+                >
+                  加入預購行囊 +
+                </button>
+              </div>
             </div>
-          </div>
+          `).join('')}
         </div>
       `;
     }
@@ -1441,6 +1575,16 @@
         } else {
           const fitClass = item.imageFitClass || 'object-cover';
           const fallbackLabel = item.fallbackText || 'STEEL BALL RUN';
+          const bakeBtnHTML = item.allowBakeExport ? `
+            <button
+              type="button"
+              onclick="triggerStage1PhotoBake(event)"
+              class="text-[11px] font-black bg-tuskMagenta hover:bg-obsidian text-white px-3 py-1.5 rounded-full border border-white/60 shadow-md whitespace-nowrap transition-colors"
+              title="選擇你相簿中的原圖並自動匯出單一離線 HTML 檔"
+            >
+              📷 匯入原圖並下載單一 HTML
+            </button>
+          ` : '';
 
           mediaColumnHTML = `
             <div
@@ -1464,9 +1608,12 @@
                 <span class="text-xs font-bold tracking-wider bg-obsidian/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-jojoGold/40 truncate">
                   ${item.accentNote}
                 </span>
-                <span class="text-xs font-black bg-jojoGold text-obsidian px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap">
-                  查看詳情 ↗
-                </span>
+                <div class="flex items-center gap-1.5">
+                  ${bakeBtnHTML}
+                  <span class="text-xs font-black bg-jojoGold text-obsidian px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap">
+                    查看詳情 ↗
+                  </span>
+                </div>
               </div>
             </div>
           `;
@@ -1585,18 +1732,20 @@
 
     function toggleStarExplode() {
       catalog.starExploded = !catalog.starExploded;
-      const leftPages = document.querySelectorAll('.star-page-left');
-      const rightPages = document.querySelectorAll('.star-page-right');
-      const foldDeg = catalog.starExploded ? 26 : 14;
-      leftPages.forEach(el => { el.style.transform = `rotateY(${foldDeg}deg)`; });
-      rightPages.forEach(el => { el.style.transform = `rotateY(-${foldDeg}deg)`; });
+      const backs = document.querySelectorAll('.star-layer-back');
+      const mids = document.querySelectorAll('.star-layer-mid');
+      const fronts = document.querySelectorAll('.star-layer-front');
+
+      backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-15px' : '0px'})`; });
+      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '8px'})`; });
+      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '45px' : '16px'})`; });
     }
 
     function rotateStarToWing(wingIdx) {
       catalog.starRotationY = -(wingIdx * 72) - 18;
       const assembly = document.getElementById('star-assembly');
       if (assembly) {
-        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(18deg) rotateY(${catalog.starRotationY}deg)`;
       }
     }
 
@@ -1620,7 +1769,7 @@
         if (!spinning) return;
         const delta = e.clientX - startX;
         catalog.starRotationY = baseRot + delta * 0.65;
-        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(18deg) rotateY(${catalog.starRotationY}deg)`;
       });
 
       window.addEventListener('pointerup', () => {
@@ -1717,7 +1866,7 @@
         subtotalEl.textContent = 'HK$ 0';
         savingsEl.textContent = '尚未套用折扣';
         giftBanner.className = 'my-2 rounded-xl p-3 border-2 border-obsidian/20 bg-desertSand/50 text-xs text-obsidian';
-        giftBanner.innerHTML = '★ 選購「全套 24 卷典藏組」或累計滿 24 冊單行本，即免費贈送 <strong>「黃金迴轉 3D 五角立體卡」</strong>！';
+        giftBanner.innerHTML = '★ 選購任意「全套 24 卷典藏組」或累計滿 24 冊單行本，即免費贈送 <strong>「黃金迴轉 3D 五角立體卡」</strong>！';
         return;
       }
 
@@ -1805,7 +1954,7 @@
       const txt = document.getElementById('checkout-feedback-text');
       const rawSubtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
       const finalTotal = Math.max(0, rawSubtotal - appliedPromoDiscount);
-      txt.textContent = `已為您鎖定總金額 HK$ ${finalTotal.toLocaleString()} 的《飆馬野郎》預購訂單，系統正在準備專屬付款連結。`;
+      txt.textContent = `已為您鎖定總金額 HK$ ${finalTotal.toLocaleString()} 的《飆馬野郎》早鳥預購訂單，系統正在準備專屬付款連結。`;
       box.classList.remove('hidden');
     }
 
