@@ -97,7 +97,7 @@
       cursor: grabbing;
     }
 
-    /* 3D Star Carousel Card Stage & CSS 3D Wing Transforms */
+    /* 3D Star Carousel Card Stage & V-Fold Wing Transforms */
     .star-stage {
       perspective: 1150px;
     }
@@ -110,10 +110,10 @@
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .star-layer-back,
-    .star-layer-mid,
-    .star-layer-front {
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
+    .star-page-left,
+    .star-page-right {
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .manga-frame {
@@ -140,21 +140,13 @@
 </head>
 <body class="manga-paper-bg antialiased selection:bg-tuskMagenta selection:text-white">
 
-  <!-- Hidden File Inputs for Baking User's Local Photos into Standalone HTML -->
+  <!-- Hidden File Input for Stage 1 Optional Cover Export -->
   <input
     id="stage1-bake-input"
     type="file"
     accept="image/*"
     class="hidden"
     onchange="handleStage1BakeAndExport(event)"
-  />
-  <input
-    id="star-wings-bake-input"
-    type="file"
-    accept="image/*"
-    multiple
-    class="hidden"
-    onchange="handleStarWingsBakeAndExport(event)"
   />
 
   <!-- Decorative Background Golden Ratio Spiral Watermark -->
@@ -754,13 +746,9 @@
       </svg>
     `);
 
-    // Check if user previously saved custom Stage 1 or 5 Wing photos in localStorage
     let customStage1Image = null;
-    let customStarWingImages = null;
     try {
       customStage1Image = localStorage.getItem('sbr_custom_stage1_base64');
-      const savedWings = localStorage.getItem('sbr_custom_star_wings_base64');
-      if (savedWings) customStarWingImages = JSON.parse(savedWings);
     } catch (e) {}
 
     /**
@@ -862,7 +850,7 @@
         year: '早鳥預購現折 HK$ 360（限時開跑）',
         concept: '由左至右滑動，體驗 6,000 公里預購巡禮',
         image: customStage1Image || DEFAULT_STAGE1_DATA_URL,
-        allowBakeExport: true,
+        allowBakeExport: false,
         fallbackBg: 'E3B16E',
         fallbackText: 'STEEL BALL RUN STAGE 01',
         accentNote: '早鳥預購優惠價 HK$ 1,680 起（原價 HK$ 2,040）'
@@ -879,7 +867,7 @@
         description: '專為《飆馬野郎》全套預購讀者打造的收藏級立體紙雕！平放時如同一本精裝樂章小書，解開紅繩展開後即化為五角星形微縮劇場，五個星角分別重現《SBR》五大傳奇戰役。',
         medium: '320gsm 特種棉質藝術紙 / 0.2mm 雷射三層雕花 / 手工穿繩',
         year: '購買「全套 24 卷典藏組」免費附贈（不單獨販售）',
-        concept: '互動預覽：可開合星翼、拆解三層景深、360° 旋轉',
+        concept: '互動預覽：可開合星翼、調整折角深度、360° 旋轉',
         accentNote: '點擊左側立體星書模型，親自操作「黃金迴轉」展開機關'
       },
       {
@@ -933,9 +921,6 @@
       }
     ];
 
-    /**
-     * One-Click Local Photo Base64 Baker & Standalone HTML Downloader (Stage 1)
-     */
     function triggerStage1PhotoBake(event) {
       event.stopPropagation();
       document.getElementById('stage1-bake-input').click();
@@ -972,90 +957,10 @@
 
           buildGallery();
           scrollToSection(0, true);
-          exportStandaloneHtmlFile();
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    }
-
-    /**
-     * One-Click 5 Star-Wing Craft Photos Baker & Standalone HTML Downloader (Stage 2)
-     */
-    function triggerStarWingsBake(event) {
-      event.stopPropagation();
-      document.getElementById('star-wings-bake-input').click();
-    }
-
-    async function handleStarWingsBakeAndExport(event) {
-      const files = Array.from(event.target.files || []).slice(0, 5);
-      if (files.length === 0) return;
-
-      const compressImageFile = (file) => new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 900;
-            let w = img.width;
-            let h = img.height;
-            if (w > maxW) {
-              h = Math.round((h * maxW) / w);
-              w = maxW;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.86));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      const bakedArray = await Promise.all(files.map(compressImageFile));
-      const nextWings = Array.isArray(customStarWingImages) ? [...customStarWingImages] : [];
-      bakedArray.forEach((dataUrl, idx) => {
-        nextWings[idx] = dataUrl;
-      });
-      customStarWingImages = nextWings;
-
-      try {
-        localStorage.setItem('sbr_custom_star_wings_base64', JSON.stringify(customStarWingImages));
-      } catch (err) {}
-
-      buildGallery();
-      scrollToSection(1, true);
-      exportStandaloneHtmlFile();
-    }
-
-    function exportStandaloneHtmlFile() {
-      setTimeout(() => {
-        let rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        if (customStage1Image) {
-          rawHtml = rawHtml.replace(
-            /let customStage1Image = null;/,
-            `let customStage1Image = ${JSON.stringify(customStage1Image)};`
-          );
-        }
-        if (customStarWingImages) {
-          rawHtml = rawHtml.replace(
-            /let customStarWingImages = null;/,
-            `let customStarWingImages = ${JSON.stringify(customStarWingImages)};`
-          );
-        }
-        const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'SteelBallRun-Standalone-Embedded.html';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }, 220);
     }
 
     // Core Horizontal Inertia Scroll State
@@ -1395,108 +1300,47 @@
     }
 
     /**
-     * Build Self-Contained Fallback SVG Data URL for each of the 5 Real Craft Scenes
-     */
-    function buildWingFallbackSvg(stageLabel, title, skyTop, skyBottom, accentHex) {
-      return 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="${skyTop}"/>
-              <stop offset="100%" stop-color="${skyBottom}"/>
-            </linearGradient>
-          </defs>
-          <rect width="360" height="440" fill="url(#bg)"/>
-          <line x1="180" y1="0" x2="180" y2="440" stroke="rgba(18,16,21,0.2)" stroke-width="2" stroke-dasharray="6 4"/>
-          <circle cx="180" cy="210" r="88" fill="none" stroke="${accentHex}" stroke-width="3" stroke-dasharray="8 5"/>
-          <rect x="28" y="34" width="110" height="28" rx="14" fill="#121015"/>
-          <text x="83" y="53" fill="#D4A024" font-family="Inter, sans-serif" font-weight="900" font-size="13" text-anchor="middle">${stageLabel}</text>
-          <text x="180" y="365" fill="#121015" font-family="Noto Serif TC, serif" font-weight="900" font-size="22" text-anchor="middle">${title}</text>
-          <text x="180" y="395" fill="#4A453E" font-family="Noto Sans TC, sans-serif" font-weight="700" font-size="12" text-anchor="middle">點擊右上「載入 5 張實物相片」替換實拍圖</text>
-        </svg>
-      `);
-    }
-
-    /**
-     * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02 — Real Craft Photo Edition)
+     * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02 — Clean V-Fold GitHub Repo Edition)
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
-        {
-          stage: 'STAGE 01',
-          title: '聖地牙哥起跑',
-          sub: 'San Diego Beach Start',
-          repoImg: './images/wing1.jpg',
-          fallbackImg: buildWingFallbackSvg('STAGE 01', '聖地牙哥起跑', '#1D70B8', '#E2B477', '#C8286B')
-        },
-        {
-          stage: 'STAGE 02',
-          title: '真實的男人世界',
-          sub: 'Ringo Roadagain Duel',
-          repoImg: './images/wing2.jpg',
-          fallbackImg: buildWingFallbackSvg('STAGE 02', '真實的男人世界', '#4A3525', '#C89B6E', '#D4A024')
-        },
-        {
-          stage: 'STAGE 03',
-          title: '暴風雪追蹤戰',
-          sub: 'Snowstorm Trail',
-          repoImg: './images/wing3.jpg',
-          fallbackImg: buildWingFallbackSvg('STAGE 03', '暴風雪追蹤戰', '#243B6B', '#9DB8E0', '#7C5295')
-        },
-        {
-          stage: 'STAGE 04',
-          title: '聖人遺體的指引',
-          sub: "Saint's Corpse & Tusk",
-          repoImg: './images/wing4.jpg',
-          fallbackImg: buildWingFallbackSvg('STAGE 04', '聖人遺體的指引', '#5C8A7A', '#A8C7B9', '#C8286B')
-        },
-        {
-          stage: 'STAGE 05',
-          title: '無限迴轉・牙 ACT4',
-          sub: 'Love Train Finale',
-          repoImg: './images/wing5.jpg',
-          fallbackImg: buildWingFallbackSvg('STAGE 05', '無限迴轉・牙 ACT4', '#D98A4E', '#4F759B', '#D4A024')
-        }
+        { stage: 'STAGE 01', title: '聖地牙哥起跑', img: './images/wing1.jpg' },
+        { stage: 'STAGE 02', title: '真實的男人世界', img: './images/wing2.jpg' },
+        { stage: 'STAGE 03', title: '暴風雪追蹤戰', img: './images/wing3.jpg' },
+        { stage: 'STAGE 04', title: '聖人遺體的指引', img: './images/wing4.jpg' },
+        { stage: 'STAGE 05', title: '無限迴轉・牙 ACT4', img: './images/wing5.jpg' }
       ];
 
       return `
         <div class="relative w-full h-[41vh] sm:h-[49vh] lg:h-[59vh] rounded-2xl bg-gradient-to-br from-[#19161E] via-[#24202B] to-[#121015] border-2 border-obsidian manga-frame-gold flex flex-col items-center justify-between p-3.5 sm:p-5 overflow-hidden">
           <!-- Top Controls Bar -->
-          <div class="w-full flex flex-wrap items-center justify-between gap-2 z-20">
+          <div class="w-full flex items-center justify-between gap-2 z-20">
             <span class="text-[11px] font-black tracking-wider uppercase text-obsidian bg-jojoGold px-3 py-1 rounded-full shadow-sm">
-              ★ 實物立體紙雕 3D 模型
+              ★ 全套限定特典・360° 實物立體星書卡
             </span>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button
-                type="button"
-                onclick="triggerStarWingsBake(event)"
-                class="px-3 py-1 rounded-full bg-tuskMagenta hover:bg-white text-white hover:text-obsidian text-[11px] font-black transition-colors shadow-sm border border-white/40"
-                title="從相簿一次選取 5 張立體卡片實拍圖並匯出單一離線 HTML"
-              >
-                📷 載入 5 張實物相片並匯出 HTML
-              </button>
+            <div class="flex items-center gap-1.5">
               <button
                 type="button"
                 onclick="toggleStarOpen()"
-                class="px-2.5 py-1 rounded-full bg-steelGreen text-white hover:bg-jojoGold hover:text-obsidian text-[11px] font-bold transition-colors"
+                class="px-3 py-1 rounded-full bg-steelGreen text-white hover:bg-jojoGold hover:text-obsidian text-[11px] font-bold transition-colors"
               >
-                收合 / 展開
+                收合 / 展開星翼
               </button>
               <button
                 type="button"
                 onclick="toggleStarExplode()"
-                class="px-2.5 py-1 rounded-full bg-parchment/15 hover:bg-jojoGold text-parchment hover:text-obsidian border border-jojoGold/50 text-[11px] font-bold transition-colors"
+                class="px-3 py-1 rounded-full bg-parchment/15 hover:bg-jojoGold text-parchment hover:text-obsidian border border-jojoGold/50 text-[11px] font-bold transition-colors"
               >
-                拆解景深
+                調整書頁折角
               </button>
             </div>
           </div>
 
           <!-- Interactive 3D Star Carousel Stage -->
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-1 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
-            <div id="star-assembly" class="star-assembly relative w-40 h-52 sm:w-48 sm:h-60 flex items-center justify-center" style="transform: rotateX(12deg) rotateY(${catalog.starRotationY}deg);">
+            <div id="star-assembly" class="star-assembly relative w-44 h-52 sm:w-52 sm:h-60 flex items-center justify-center" style="transform: rotateX(10deg) rotateY(${catalog.starRotationY}deg);">
               <!-- Central Spine -->
-              <div class="absolute w-3.5 h-48 sm:h-56 bg-gradient-to-r from-[#8C2D19] via-jojoGold to-[#8C2D19] border border-obsidian rounded-sm shadow-lg z-20 flex flex-col items-center justify-between py-2">
+              <div class="absolute w-3 h-48 sm:h-56 bg-gradient-to-r from-[#8C2D19] via-jojoGold to-[#8C2D19] border border-obsidian rounded-sm shadow-lg z-20 flex flex-col items-center justify-between py-2">
                 <span class="w-1.5 h-1.5 rounded-full bg-parchment"></span>
                 <span class="text-[7px] font-black text-obsidian writing-vertical tracking-tighter">SBR</span>
                 <span class="w-1.5 h-1.5 rounded-full bg-parchment"></span>
@@ -1504,35 +1348,22 @@
 
               ${sbrAlcoves.map((alcove, wIdx) => {
                 const baseAngle = wIdx * 72;
-                const activeSrc = (customStarWingImages && customStarWingImages[wIdx])
-                  ? customStarWingImages[wIdx]
-                  : alcove.repoImg;
                 return `
                   <div
-                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-36 sm:w-44 h-44 sm:h-52"
+                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-40 sm:w-48 h-48 sm:h-56 flex"
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg);"
                   >
-                    <!-- Layer 1: Craft Photo / Scene Artwork -->
-                    <div class="star-layer-back absolute inset-0 rounded-r-lg bg-[#EAEFF5] border border-white/60 overflow-hidden shadow-lg" style="transform: translateZ(0px);">
-                      <img
-                        src="${activeSrc}"
-                        alt="${alcove.title}"
-                        onerror="this.onerror=null;this.src='${alcove.fallbackImg}';"
-                        class="w-full h-full object-cover"
-                      />
-                      <!-- Subtle Center Crease Shadow matching physical folded card -->
-                      <div class="pointer-events-none absolute inset-y-0 left-1/2 w-3 -translate-x-1/2 bg-gradient-to-r from-transparent via-black/25 to-transparent"></div>
+                    <!-- Left Folded Page Half -->
+                    <div class="star-page-left relative w-1/2 h-full overflow-hidden rounded-l-md border-y-[6px] border-l-[6px] border-[#EAEFF5] bg-[#EAEFF5] shadow-md" style="transform-origin: right center; transform: rotateY(14deg);">
+                      <img src="${alcove.img}" alt="${alcove.title}" class="w-[200%] max-w-none h-full object-cover object-left" />
+                      <div class="pointer-events-none absolute inset-y-0 right-0 w-3 bg-gradient-to-l from-black/25 to-transparent"></div>
                     </div>
 
-                    <!-- Layer 2: Floating Stage Badge Layer -->
-                    <div class="star-layer-mid absolute inset-x-2 bottom-2.5 pointer-events-none flex items-center justify-between bg-obsidian/85 backdrop-blur-sm px-2 py-1 rounded border border-jojoGold/70 shadow-md" style="transform: translateZ(10px);">
-                      <span class="font-serif text-[9px] font-black text-white truncate">${alcove.title}</span>
-                      <span class="text-[8px] font-mono font-black text-jojoGold ml-1">${wIdx + 1}/5</span>
-                    </div>
-
-                    <!-- Layer 3: Physical White Paper Outer Frame -->
-                    <div class="star-layer-front absolute inset-0 rounded-r-lg border-[7px] sm:border-[9px] border-[#EAEFF5] shadow-md pointer-events-none" style="transform: translateZ(18px); box-shadow: inset 0 0 0 1px rgba(18,16,21,0.3), 0 6px 14px rgba(0,0,0,0.4);">
+                    <!-- Right Folded Page Half -->
+                    <div class="star-page-right relative w-1/2 h-full overflow-hidden rounded-r-md border-y-[6px] border-r-[6px] border-[#EAEFF5] bg-[#EAEFF5] shadow-md" style="transform-origin: left center; transform: rotateY(-14deg);">
+                      <img src="${alcove.img}" alt="${alcove.title}" class="w-[200%] max-w-none h-full object-cover object-right -translate-x-1/2" />
+                      <div class="pointer-events-none absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/20 to-transparent"></div>
                     </div>
                   </div>
                 `;
@@ -1681,16 +1512,6 @@
         } else {
           const fitClass = item.imageFitClass || 'object-cover';
           const fallbackLabel = item.fallbackText || 'STEEL BALL RUN';
-          const bakeBtnHTML = item.allowBakeExport ? `
-            <button
-              type="button"
-              onclick="triggerStage1PhotoBake(event)"
-              class="text-[11px] font-black bg-tuskMagenta hover:bg-obsidian text-white px-3 py-1.5 rounded-full border border-white/60 shadow-md whitespace-nowrap transition-colors"
-              title="選擇你相簿中的原圖並自動匯出單一離線 HTML 檔"
-            >
-              📷 匯入原圖並下載單一 HTML
-            </button>
-          ` : '';
 
           mediaColumnHTML = `
             <div
@@ -1714,12 +1535,9 @@
                 <span class="text-xs font-bold tracking-wider bg-obsidian/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-jojoGold/40 truncate">
                   ${item.accentNote}
                 </span>
-                <div class="flex items-center gap-1.5">
-                  ${bakeBtnHTML}
-                  <span class="text-xs font-black bg-jojoGold text-obsidian px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap">
-                    查看詳情 ↗
-                  </span>
-                </div>
+                <span class="text-xs font-black bg-jojoGold text-obsidian px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap">
+                  查看詳情 ↗
+                </span>
               </div>
             </div>
           `;
@@ -1838,20 +1656,18 @@
 
     function toggleStarExplode() {
       catalog.starExploded = !catalog.starExploded;
-      const backs = document.querySelectorAll('.star-layer-back');
-      const mids = document.querySelectorAll('.star-layer-mid');
-      const fronts = document.querySelectorAll('.star-layer-front');
-
-      backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-15px' : '0px'})`; });
-      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '20px' : '10px'})`; });
-      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '48px' : '18px'})`; });
+      const leftPages = document.querySelectorAll('.star-page-left');
+      const rightPages = document.querySelectorAll('.star-page-right');
+      const foldDeg = catalog.starExploded ? 26 : 14;
+      leftPages.forEach(el => { el.style.transform = `rotateY(${foldDeg}deg)`; });
+      rightPages.forEach(el => { el.style.transform = `rotateY(-${foldDeg}deg)`; });
     }
 
     function rotateStarToWing(wingIdx) {
       catalog.starRotationY = -(wingIdx * 72) - 18;
       const assembly = document.getElementById('star-assembly');
       if (assembly) {
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
       }
     }
 
@@ -1875,7 +1691,7 @@
         if (!spinning) return;
         const delta = e.clientX - startX;
         catalog.starRotationY = baseRot + delta * 0.65;
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
       });
 
       window.addEventListener('pointerup', () => {
