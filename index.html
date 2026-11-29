@@ -99,7 +99,7 @@
     }
 
     .star-stage {
-      perspective: 1150px;
+      perspective: 1200px;
     }
     .star-assembly {
       transform-style: preserve-3d;
@@ -110,12 +110,14 @@
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .star-half-left,
-    .star-half-right,
+    .star-face-front,
+    .star-face-back,
     .star-layer-back,
     .star-layer-mid,
     .star-layer-front {
       transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
     }
 
@@ -759,7 +761,7 @@
       selectedSingleVol: 1,
       mobileStage3Tab: 1,
       starOpenAngle: 72,
-      starRotationY: -22,
+      starRotationY: 18,
       starExploded: false
     };
 
@@ -1272,95 +1274,20 @@
     }
 
     /**
-     * 自動偵測並裁切掉圖片左右兩側的純白留白，讓 wing1.jpg ~ wing5.jpg 滿版分配至左右兩頁
-     */
-    const croppedWingCache = {};
-
-    function autoCropWhiteBorders(srcUrl) {
-      if (croppedWingCache[srcUrl]) {
-        return Promise.resolve(croppedWingCache[srcUrl]);
-      }
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => {
-          try {
-            const w = img.naturalWidth;
-            const h = img.naturalHeight;
-            const scanCanvas = document.createElement('canvas');
-            scanCanvas.width = w;
-            scanCanvas.height = h;
-            const sctx = scanCanvas.getContext('2d');
-            sctx.drawImage(img, 0, 0);
-
-            const data = sctx.getImageData(0, 0, w, h).data;
-            let minX = w, maxX = 0, minY = h, maxY = 0;
-            let found = false;
-
-            for (let y = 0; y < h; y += 2) {
-              for (let x = 0; x < w; x += 2) {
-                const i = (y * w + x) * 4;
-                if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
-                  if (x < minX) minX = x;
-                  if (x > maxX) maxX = x;
-                  if (y < minY) minY = y;
-                  if (y > maxY) maxY = y;
-                  found = true;
-                }
-              }
-            }
-
-            if (!found || maxX <= minX || maxY <= minY) {
-              croppedWingCache[srcUrl] = srcUrl;
-              resolve(srcUrl);
-              return;
-            }
-
-            const cropW = maxX - minX + 1;
-            const cropH = maxY - minY + 1;
-            const outCanvas = document.createElement('canvas');
-            outCanvas.width = cropW;
-            outCanvas.height = cropH;
-            const octx = outCanvas.getContext('2d');
-            octx.drawImage(img, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
-
-            const cleanDataUrl = outCanvas.toDataURL('image/jpeg', 0.92);
-            croppedWingCache[srcUrl] = cleanDataUrl;
-            resolve(cleanDataUrl);
-          } catch (e) {
-            croppedWingCache[srcUrl] = srcUrl;
-            resolve(srcUrl);
-          }
-        };
-        img.onerror = () => resolve(srcUrl);
-        img.src = srcUrl;
-      });
-    }
-
-    function applyAutoCroppedWingImages() {
-      const wingEls = document.querySelectorAll('.star-wing');
-      wingEls.forEach((wingEl) => {
-        const src = wingEl.dataset.imgSrc;
-        if (!src) return;
-        autoCropWhiteBorders(src).then((croppedUrl) => {
-          wingEl.querySelectorAll('img.wing-art-img').forEach((imgEl) => {
-            imgEl.src = croppedUrl;
-          });
-        });
-      });
-    }
-
-    /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
-     * 載入重新命名的 wing1.jpg ~ wing5.jpg，自動去白邊並分配為「左頁 + 右頁」形成 V 型立體折頁
+     * 每一片書頁具有正反雙面：
+     * - 正面（右側頁）＝ 當前照片的左半邊（left: -50%）
+     * - 背面（左側頁）＝ 上一張照片的右半邊（left: -255%）
+     * 翻開任意兩片書頁之間時，左頁（前一片背面＝上一張右半邊）與右頁（當前正面＝這張左半邊）在書脊無縫對接！
+     * 同時精準裁掉原本 16:9 圖片左右兩側的純白留白，保證不依賴 Canvas 跨域讀取。
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
-        { stage: '1/5', title: '雪原的鐵球破壞者', sub: 'Snowfield Battle', img: 'wing1.jpg' },
-        { stage: '2/5', title: '聖地牙哥起跑', sub: 'San Diego Beach', img: 'wing2.jpg' },
-        { stage: '3/5', title: '真實的男人世界', sub: 'True Man’s World', img: 'wing3.jpg' },
-        { stage: '4/5', title: '聖人遺體與覺醒', sub: "Saint's Corpse", img: 'wing4.jpg' },
-        { stage: '5/5', title: '牙 ACT4 無限迴轉', sub: 'Tusk ACT4', img: 'wing5.jpg' }
+        { stage: '1/5', title: '聖地牙哥起跑', sub: 'San Diego Beach', img: 'wing1.jpg' },
+        { stage: '2/5', title: '牙 ACT4 無限迴轉', sub: 'Tusk ACT4', img: 'wing2.jpg' },
+        { stage: '3/5', title: '雪原的鐵球破壞者', sub: 'Snowfield Battle', img: 'wing3.jpg' },
+        { stage: '4/5', title: '真實的男人世界', sub: 'True Man’s World', img: 'wing4.jpg' },
+        { stage: '5/5', title: '聖人遺體與覺醒', sub: "Saint's Corpse", img: 'wing5.jpg' }
       ];
 
       return `
@@ -1388,7 +1315,7 @@
           </div>
 
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-0.5 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
-            <div id="star-assembly" class="star-assembly relative w-28 h-32 sm:w-48 sm:h-56 flex items-center justify-center" style="transform: rotateX(12deg) rotateY(${catalog.starRotationY}deg);">
+            <div id="star-assembly" class="star-assembly relative w-28 h-32 sm:w-44 sm:h-52 flex items-center justify-center" style="transform: rotateX(10deg) rotateY(${catalog.starRotationY}deg);">
               <!-- 中央裝訂書脊 -->
               <div class="absolute w-3 h-32 sm:w-3.5 sm:h-52 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-1.5 sm:py-2">
                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-parchment"></span>
@@ -1398,81 +1325,49 @@
 
               ${sbrAlcoves.map((alcove, wIdx) => {
                 const baseAngle = wIdx * 72;
+                const prevIdx = (wIdx + sbrAlcoves.length - 1) % sbrAlcoves.length;
+                const prevAlcove = sbrAlcoves[prevIdx];
+
                 return `
                   <div
-                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-28 sm:w-44 h-32 sm:h-52"
+                    class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-[4.4rem] sm:w-[6.8rem] h-32 sm:h-52"
                     data-wing-index="${wIdx}"
-                    data-img-src="${alcove.img}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
                   >
-                    <!-- ========== 左頁 (Page Left：顯示圖片左半邊，向內 V 型折起) ========== -->
+                    <!-- ==================== 正面（右側頁）：顯示當前圖片的「左半邊」 ==================== -->
                     <div
-                      class="star-half-left absolute top-0 left-0 w-1/2 h-full"
-                      style="transform-origin: left center; transform: rotateY(-18deg); transform-style: preserve-3d;"
+                      class="star-face-front absolute inset-0"
+                      style="transform: translateZ(1.5px);"
                     >
-                      <div
-                        class="star-layer-back absolute inset-0 rounded-l-[2px] bg-[#F4F6F9] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
-                        style="transform: translateZ(0px);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 左頁"
-                          class="wing-art-img w-[200%] max-w-none h-full object-cover object-left select-none pointer-events-none"
-                        />
-                        <div
-                          class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.34) 100%);"
-                        ></div>
-                      </div>
-
-                      <div
-                        class="star-layer-mid absolute inset-y-2 left-1.5 right-0 overflow-hidden pointer-events-none shadow-md"
-                        style="transform: translateZ(7px); clip-path: polygon(16% 10%, 100% 10%, 100% 90%, 16% 90%);"
-                      >
-                        <img
-                          src="${alcove.img}"
-                          alt="${alcove.title} 左頁浮凸"
-                          class="wing-art-img w-[200%] max-w-none h-full object-cover object-left scale-[1.03] select-none"
-                        />
-                      </div>
-
-                      <div
-                        class="star-layer-front absolute inset-0 rounded-l-[2px] border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(14px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.3);"
-                      ></div>
-                    </div>
-
-                    <!-- ========== 右頁 (Page Right：顯示圖片右半邊，由中線折痕向外 V 型展開) ========== -->
-                    <div
-                      class="star-half-right absolute top-0 left-1/2 w-1/2 h-full"
-                      style="transform-origin: left center; transform: translateZ(11px) rotateY(18deg); transform-style: preserve-3d;"
-                    >
+                      <!-- 底層：當前圖片左半邊（精準裁掉原本左右白邊） -->
                       <div
                         class="star-layer-back absolute inset-0 rounded-r-md bg-[#F4F6F9] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
                         style="transform: translateZ(0px);"
                       >
                         <img
                           src="${alcove.img}"
-                          alt="${alcove.title} 右頁"
-                          class="wing-art-img w-[200%] max-w-none h-full object-cover object-right select-none pointer-events-none"
+                          alt=""
+                          class="absolute top-0 left-[-50%] w-[405%] max-w-none h-full object-fill select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.30) 0%, rgba(255,255,255,0.12) 25%, rgba(0,0,0,0.12) 100%);"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.28) 0%, rgba(255,255,255,0.08) 28%, rgba(0,0,0,0.12) 100%);"
                         ></div>
                       </div>
 
+                      <!-- 中層：拆解紙雕浮凸層（當前圖片左半邊） -->
                       <div
                         class="star-layer-mid absolute inset-y-2 right-1.5 left-0 overflow-hidden pointer-events-none shadow-md"
                         style="transform: translateZ(7px); clip-path: polygon(0% 10%, 84% 10%, 84% 90%, 0% 90%);"
                       >
                         <img
                           src="${alcove.img}"
-                          alt="${alcove.title} 右頁浮凸"
-                          class="wing-art-img w-[200%] max-w-none h-full object-cover object-right scale-[1.03] select-none"
+                          alt=""
+                          class="absolute top-0 left-[-50%] w-[405%] max-w-none h-full object-fill scale-[1.03] select-none"
                         />
                       </div>
 
+                      <!-- 前層：白色書邊外框＋右下頁碼 -->
                       <div
                         class="star-layer-front absolute inset-0 rounded-r-md border-y-[6px] border-r-[6px] sm:border-y-[10px] sm:border-r-[10px] border-[#F8FAFC] pointer-events-none"
                         style="transform: translateZ(14px); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
@@ -1481,6 +1376,46 @@
                           ${alcove.stage}
                         </span>
                       </div>
+                    </div>
+
+                    <!-- ==================== 背面（左側頁）：顯示上一張圖片的「右半邊」 ==================== -->
+                    <div
+                      class="star-face-back absolute inset-0"
+                      style="transform: rotateY(180deg) translateZ(1.5px);"
+                    >
+                      <!-- 底層：上一張圖片右半邊（與相鄰書頁正面無縫對接） -->
+                      <div
+                        class="star-layer-back absolute inset-0 rounded-l-md bg-[#F4F6F9] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
+                        style="transform: translateZ(0px);"
+                      >
+                        <img
+                          src="${prevAlcove.img}"
+                          alt=""
+                          class="absolute top-0 left-[-255%] w-[405%] max-w-none h-full object-fill select-none pointer-events-none"
+                        />
+                        <div
+                          class="absolute inset-0 pointer-events-none"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.12) 0%, rgba(255,255,255,0.08) 72%, rgba(0,0,0,0.28) 100%);"
+                        ></div>
+                      </div>
+
+                      <!-- 中層：拆解紙雕浮凸層（上一張圖片右半邊） -->
+                      <div
+                        class="star-layer-mid absolute inset-y-2 left-1.5 right-0 overflow-hidden pointer-events-none shadow-md"
+                        style="transform: translateZ(7px); clip-path: polygon(16% 10%, 100% 10%, 100% 90%, 16% 90%);"
+                      >
+                        <img
+                          src="${prevAlcove.img}"
+                          alt=""
+                          class="absolute top-0 left-[-255%] w-[405%] max-w-none h-full object-fill scale-[1.03] select-none"
+                        />
+                      </div>
+
+                      <!-- 前層：白色書邊外框 -->
+                      <div
+                        class="star-layer-front absolute inset-0 rounded-l-md border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
+                        style="transform: translateZ(14px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
+                      ></div>
                     </div>
                   </div>
                 `;
@@ -1503,7 +1438,7 @@
                   type="button"
                   onclick="rotateStarToWing(${idx})"
                   class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-obsidian hover:bg-tuskMagenta text-jojoGold hover:text-white font-serif font-black text-[10px] sm:text-[11px] transition-colors"
-                  title="切換至第 ${num} 星翼名場面"
+                  title="切換至第 ${num} 跨頁名場面"
                 >${num}</button>
               `).join('')}
             </div>
@@ -1834,26 +1769,15 @@
 
       totalChapterNum.textContent = String(exhibitionItems.length).padStart(2, '0');
       attach3DStarDragHandlers();
-      applyAutoCroppedWingImages();
       recalculateBounds(true);
     }
 
     function toggleStarOpen() {
       catalog.starOpenAngle = catalog.starOpenAngle === 72 ? 6 : 72;
-      const isClosed = catalog.starOpenAngle === 6;
       const wings = document.querySelectorAll('.star-wing');
-      const leftHalves = document.querySelectorAll('.star-half-left');
-      const rightHalves = document.querySelectorAll('.star-half-right');
-
       wings.forEach((wing, idx) => {
         const angle = idx * catalog.starOpenAngle;
         wing.style.transform = `translateY(-50%) rotateY(${angle}deg)`;
-      });
-      leftHalves.forEach(el => {
-        el.style.transform = isClosed ? 'rotateY(-2deg)' : 'rotateY(-18deg)';
-      });
-      rightHalves.forEach(el => {
-        el.style.transform = isClosed ? 'translateZ(1px) rotateY(2deg)' : 'translateZ(11px) rotateY(18deg)';
       });
     }
 
@@ -1869,10 +1793,10 @@
     }
 
     function rotateStarToWing(wingIdx) {
-      catalog.starRotationY = -(wingIdx * 72) - 18;
+      catalog.starRotationY = -(wingIdx * 72) + 18;
       const assembly = document.getElementById('star-assembly');
       if (assembly) {
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
       }
     }
 
@@ -1896,7 +1820,7 @@
         if (!spinning) return;
         const delta = e.clientX - startX;
         catalog.starRotationY = baseRot + delta * 0.65;
-        assembly.style.transform = `rotateX(12deg) rotateY(${catalog.starRotationY}deg)`;
+        assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
       });
 
       window.addEventListener('pointerup', () => {
