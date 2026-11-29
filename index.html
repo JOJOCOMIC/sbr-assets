@@ -110,9 +110,12 @@
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .star-half-left,
+    .star-half-right,
     .star-layer-back,
     .star-layer-mid,
     .star-layer-front {
+      transform-style: preserve-3d;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
     }
 
@@ -1270,6 +1273,7 @@
 
     /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
+     * 每張照片自動分割為「左頁 + 右頁」形成真正的 V 型對折立體書頁結構
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
@@ -1306,6 +1310,7 @@
 
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-0.5 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
             <div id="star-assembly" class="star-assembly relative w-28 h-32 sm:w-48 sm:h-56 flex items-center justify-center" style="transform: rotateX(12deg) rotateY(${catalog.starRotationY}deg);">
+              <!-- 中央裝訂書脊 -->
               <div class="absolute w-3 h-32 sm:w-3.5 sm:h-52 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-1.5 sm:py-2">
                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-parchment"></span>
                 <span class="text-[6px] sm:text-[7px] font-black text-obsidian writing-vertical tracking-tighter">SBR</span>
@@ -1320,48 +1325,94 @@
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
                   >
+                    <!-- ========== 左頁 (Page Left：顯示圖片左半邊，向內 V 型折起) ========== -->
                     <div
-                      class="star-layer-back absolute inset-0 rounded-r-md bg-[#F4F6F9] border border-obsidian/35 shadow-md overflow-hidden"
-                      style="transform: translateZ(0px);"
+                      class="star-half-left absolute top-0 left-0 w-1/2 h-full"
+                      style="transform-origin: left center; transform: rotateY(-18deg); transform-style: preserve-3d;"
                     >
-                      <img
-                        src="${alcove.img}"
-                        alt="${alcove.title}"
-                        class="w-full h-full object-cover object-center select-none pointer-events-none"
-                      />
+                      <!-- 左頁底層 -->
                       <div
-                        class="absolute inset-0 pointer-events-none"
-                        style="background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.08) 47%, rgba(0,0,0,0.34) 50%, rgba(255,255,255,0.14) 53%, rgba(0,0,0,0.12) 100%);"
+                        class="star-layer-back absolute inset-0 rounded-l-[2px] bg-[#F4F6F9] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
+                        style="transform: translateZ(0px);"
+                      >
+                        <img
+                          src="${alcove.img}"
+                          alt="${alcove.title} 左頁"
+                          class="w-[200%] max-w-none h-full object-cover object-left select-none pointer-events-none"
+                        />
+                        <div
+                          class="absolute inset-0 pointer-events-none"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.16) 0%, rgba(255,255,255,0.06) 80%, rgba(0,0,0,0.34) 100%);"
+                        ></div>
+                      </div>
+
+                      <!-- 左頁中層（拆解紙雕浮凸層） -->
+                      <div
+                        class="star-layer-mid absolute inset-y-2 left-1.5 right-0 overflow-hidden pointer-events-none shadow-md"
+                        style="transform: translateZ(7px); clip-path: polygon(16% 10%, 100% 10%, 100% 90%, 16% 90%);"
+                      >
+                        <img
+                          src="${alcove.img}"
+                          alt="${alcove.title} 左頁浮凸"
+                          class="w-[200%] max-w-none h-full object-cover object-left scale-[1.03] select-none"
+                        />
+                      </div>
+
+                      <!-- 左頁前層（白色書邊外框） -->
+                      <div
+                        class="star-layer-front absolute inset-0 rounded-l-[2px] border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
+                        style="transform: translateZ(14px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.3);"
                       ></div>
                     </div>
 
+                    <!-- ========== 右頁 (Page Right：顯示圖片右半邊，由中線折痕向外V型展開) ========== -->
                     <div
-                      class="star-layer-mid absolute inset-1.5 sm:inset-2 rounded-r-sm overflow-hidden pointer-events-none shadow-lg"
-                      style="transform: translateZ(7px); clip-path: polygon(12% 14%, 88% 14%, 88% 86%, 12% 86%);"
+                      class="star-half-right absolute top-0 left-1/2 w-1/2 h-full"
+                      style="transform-origin: left center; transform: translateZ(11px) rotateY(18deg); transform-style: preserve-3d;"
                     >
-                      <img
-                        src="${alcove.img}"
-                        alt="${alcove.title} 景深層"
-                        class="w-full h-full object-cover object-center scale-[1.03] select-none"
-                      />
+                      <!-- 右頁底層 -->
                       <div
-                        class="absolute inset-0"
-                        style="background: linear-gradient(90deg, transparent 46%, rgba(0,0,0,0.28) 50%, transparent 54%);"
-                      ></div>
-                    </div>
+                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F4F6F9] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
+                        style="transform: translateZ(0px);"
+                      >
+                        <img
+                          src="${alcove.img}"
+                          alt="${alcove.title} 右頁"
+                          class="w-[200%] max-w-none h-full object-cover object-right select-none pointer-events-none"
+                        />
+                        <div
+                          class="absolute inset-0 pointer-events-none"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.30) 0%, rgba(255,255,255,0.12) 25%, rgba(0,0,0,0.12) 100%);"
+                        ></div>
+                      </div>
 
-                    <div
-                      class="star-layer-front absolute inset-0 rounded-r-md border-[6px] sm:border-[10px] border-[#F8FAFC] pointer-events-none"
-                      style="transform: translateZ(14px); box-shadow: inset 0 0 0 1px rgba(18,16,21,0.35), 0 6px 14px rgba(0,0,0,0.18);"
-                    >
-                      <span class="absolute bottom-1 right-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                        ${alcove.stage}
-                      </span>
+                      <!-- 右頁中層（拆解紙雕浮凸層） -->
+                      <div
+                        class="star-layer-mid absolute inset-y-2 right-1.5 left-0 overflow-hidden pointer-events-none shadow-md"
+                        style="transform: translateZ(7px); clip-path: polygon(0% 10%, 84% 10%, 84% 90%, 0% 90%);"
+                      >
+                        <img
+                          src="${alcove.img}"
+                          alt="${alcove.title} 右頁浮凸"
+                          class="w-[200%] max-w-none h-full object-cover object-right scale-[1.03] select-none"
+                        />
+                      </div>
+
+                      <!-- 右頁前層（白色書邊外框＋右下頁碼） -->
+                      <div
+                        class="star-layer-front absolute inset-0 rounded-r-md border-y-[6px] border-r-[6px] sm:border-y-[10px] sm:border-r-[10px] border-[#F8FAFC] pointer-events-none"
+                        style="transform: translateZ(14px); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
+                      >
+                        <span class="absolute bottom-1 right-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
+                          ${alcove.stage}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 `;
               }).join('')}
 
+              <!-- 底部朱砂紅綁帶 -->
               <svg viewBox="0 0 220 70" class="absolute -bottom-7 sm:-bottom-9 w-36 sm:w-64 h-10 sm:h-16 pointer-events-none z-30 overflow-visible">
                 <path d="M110,12 C95,38 55,62 18,54" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
                 <path d="M110,12 C125,40 165,56 204,44" fill="none" stroke="#C8286B" stroke-width="3.4" stroke-linecap="round"/>
@@ -1714,10 +1765,20 @@
 
     function toggleStarOpen() {
       catalog.starOpenAngle = catalog.starOpenAngle === 72 ? 6 : 72;
+      const isClosed = catalog.starOpenAngle === 6;
       const wings = document.querySelectorAll('.star-wing');
+      const leftHalves = document.querySelectorAll('.star-half-left');
+      const rightHalves = document.querySelectorAll('.star-half-right');
+
       wings.forEach((wing, idx) => {
         const angle = idx * catalog.starOpenAngle;
         wing.style.transform = `translateY(-50%) rotateY(${angle}deg)`;
+      });
+      leftHalves.forEach(el => {
+        el.style.transform = isClosed ? 'rotateY(-2deg)' : 'rotateY(-18deg)';
+      });
+      rightHalves.forEach(el => {
+        el.style.transform = isClosed ? 'translateZ(1px) rotateY(2deg)' : 'translateZ(11px) rotateY(18deg)';
       });
     }
 
