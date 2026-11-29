@@ -1276,18 +1276,42 @@
     /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
      * 每一片書頁具有正反雙面：
-     * - 正面（右側頁）＝ 當前照片的左半邊（left: -50%）
-     * - 背面（左側頁）＝ 上一張照片的右半邊（left: -255%）
+     * - 正面（右側頁）＝ 當前圖片的「左半邊」
+     * - 背面（左側頁）＝ 上一張圖片的「右半邊」
      * 翻開任意兩片書頁之間時，左頁（前一片背面＝上一張右半邊）與右頁（當前正面＝這張左半邊）在書脊無縫對接！
-     * 同時精準裁掉原本 16:9 圖片左右兩側的純白留白，保證不依賴 Canvas 跨域讀取。
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
-        { stage: '1/5', title: '聖地牙哥起跑', sub: 'San Diego Beach', img: 'wing1.jpg' },
-        { stage: '2/5', title: '牙 ACT4 無限迴轉', sub: 'Tusk ACT4', img: 'wing2.jpg' },
-        { stage: '3/5', title: '雪原的鐵球破壞者', sub: 'Snowfield Battle', img: 'wing3.jpg' },
-        { stage: '4/5', title: '真實的男人世界', sub: 'True Man’s World', img: 'wing4.jpg' },
-        { stage: '5/5', title: '聖人遺體與覺醒', sub: "Saint's Corpse", img: 'wing5.jpg' }
+        {
+          stage: '1/5',
+          title: '聖地牙哥起跑',
+          sub: 'San Diego Beach',
+          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.png'
+        },
+        {
+          stage: '2/5',
+          title: '牙 ACT4 無限迴轉',
+          sub: 'Tusk ACT4',
+          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.png'
+        },
+        {
+          stage: '3/5',
+          title: '雪原的鐵球破壞者',
+          sub: 'Snowfield Battle',
+          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.png'
+        },
+        {
+          stage: '4/5',
+          title: '真實的男人世界',
+          sub: 'True Man’s World',
+          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.png'
+        },
+        {
+          stage: '5/5',
+          title: '聖人遺體與覺醒',
+          sub: "Saint's Corpse",
+          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.png'
+        }
       ];
 
       return `
