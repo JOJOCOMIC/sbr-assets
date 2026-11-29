@@ -1282,31 +1282,36 @@
           stage: '1/5',
           title: '聖地牙哥起跑',
           sub: 'San Diego Beach',
-          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.2.png'
         },
         {
           stage: '2/5',
           title: '牙 ACT4 無限迴轉',
           sub: 'Tusk ACT4',
-          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.2.png'
         },
         {
           stage: '3/5',
           title: '雪原的鐵球破壞者',
           sub: 'Snowfield Battle',
-          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.2.png'
         },
         {
           stage: '4/5',
           title: '真實的男人世界',
           sub: 'True Man’s World',
-          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.2.png'
         },
         {
           stage: '5/5',
           title: '聖人遺體與覺醒',
           sub: "Saint's Corpse",
-          img: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.2.png'
         }
       ];
 
@@ -1352,7 +1357,7 @@
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
                   >
-                    <!-- ==================== 正面（右側頁）：顯示當前圖片右半邊並完整貼合邊框 ==================== -->
+                    <!-- ==================== 正面（右側頁）：X.2 右半邊 ==================== -->
                     <div
                       class="star-face-front absolute inset-0"
                       style="transform: translateZ(1.5px);"
@@ -1362,9 +1367,9 @@
                         style="transform: translateZ(0px);"
                       >
                         <img
-                          src="${alcove.img}"
-                          alt=""
-                          class="absolute top-0 left-[-115%] w-[215%] max-w-none h-full object-cover select-none pointer-events-none"
+                          src="${alcove.rightImg}"
+                          alt="${alcove.title} 右半頁"
+                          class="w-full h-full object-cover object-center select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
@@ -1377,9 +1382,9 @@
                         style="transform: translateZ(6px);"
                       >
                         <img
-                          src="${alcove.img}"
+                          src="${alcove.rightImg}"
                           alt=""
-                          class="w-full h-full object-cover object-right select-none"
+                          class="w-full h-full object-cover object-center select-none"
                         />
                       </div>
 
@@ -1393,7 +1398,7 @@
                       </div>
                     </div>
 
-                    <!-- ==================== 背面（左側頁）：顯示當前圖片左半邊並完整貼合邊框 ==================== -->
+                    <!-- ==================== 背面（左側頁）：X.1 左半邊 ==================== -->
                     <div
                       class="star-face-back absolute inset-0"
                       style="transform: rotateY(180deg) translateZ(1.5px);"
@@ -1403,9 +1408,9 @@
                         style="transform: translateZ(0px);"
                       >
                         <img
-                          src="${alcove.img}"
-                          alt=""
-                          class="absolute top-0 left-0 w-[215%] max-w-none h-full object-cover select-none pointer-events-none"
+                          src="${alcove.leftImg}"
+                          alt="${alcove.title} 左半頁"
+                          class="w-full h-full object-cover object-center select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
@@ -1418,9 +1423,9 @@
                         style="transform: translateZ(6px);"
                       >
                         <img
-                          src="${alcove.img}"
+                          src="${alcove.leftImg}"
                           alt=""
-                          class="w-full h-full object-cover object-left select-none"
+                          class="w-full h-full object-cover object-center select-none"
                         />
                       </div>
 
