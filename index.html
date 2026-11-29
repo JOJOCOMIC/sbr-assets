@@ -761,7 +761,7 @@
       selectedSingleVol: 1,
       mobileStage3Tab: 1,
       starOpenAngle: 72,
-      starRotationY: 18,
+      starRotationY: 0,
       starExploded: false
     };
 
@@ -1368,8 +1368,8 @@
                       >
                         <img
                           src="${alcove.rightImg}"
-                          alt="${alcove.title} 右半頁"
-                          class="w-full h-full object-cover object-center select-none pointer-events-none"
+                          alt="${alcove.title} 右半頁 (X.2)"
+                          class="w-full h-full object-cover object-left select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
@@ -1384,7 +1384,7 @@
                         <img
                           src="${alcove.rightImg}"
                           alt=""
-                          class="w-full h-full object-cover object-center select-none"
+                          class="w-full h-full object-cover object-left select-none"
                         />
                       </div>
 
@@ -1409,8 +1409,8 @@
                       >
                         <img
                           src="${alcove.leftImg}"
-                          alt="${alcove.title} 左半頁"
-                          class="w-full h-full object-cover object-center select-none pointer-events-none"
+                          alt="${alcove.title} 左半頁 (X.1)"
+                          class="w-full h-full object-cover object-right select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
@@ -1425,7 +1425,7 @@
                         <img
                           src="${alcove.leftImg}"
                           alt=""
-                          class="w-full h-full object-cover object-center select-none"
+                          class="w-full h-full object-cover object-right select-none"
                         />
                       </div>
 
@@ -1433,7 +1433,7 @@
                         class="star-layer-front absolute inset-0 rounded-l-md border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
                         style="transform: translateZ(12px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
                       >
-                        <span class="absolute bottom-1 left-1 bg-obsidian/90 text-parchment font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
+                        <span class="absolute bottom-1 left-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
                           ${alcove.stage}
                         </span>
                       </div>
@@ -1814,7 +1814,7 @@
     }
 
     function rotateStarToWing(wingIdx) {
-      catalog.starRotationY = -(wingIdx * 72) + 18;
+      catalog.starRotationY = -(wingIdx * 72);
       const assembly = document.getElementById('star-assembly');
       if (assembly) {
         assembly.style.transform = `rotateX(10deg) rotateY(${catalog.starRotationY}deg)`;
