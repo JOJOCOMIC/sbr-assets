@@ -103,21 +103,25 @@
     }
     .star-assembly {
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .star-wing {
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       transform-origin: left center;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .star-face-front,
-    .star-face-back,
+    .star-face-back {
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
     .star-layer-back,
     .star-layer-mid,
     .star-layer-front {
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.7s ease;
     }
 
@@ -1350,6 +1354,10 @@
 
               ${sbrAlcoves.map((alcove, wIdx) => {
                 const baseAngle = wIdx * 72;
+                // Wing wIdx 的正面（右側頁）顯示 wIdx 的 rightImg (X.2)
+                // Wing wIdx 的背面（左側頁）面向前一個跨頁，因此顯示 prevAlcove 的 leftImg (1.1 配 1.2)
+                const prevIdx = (wIdx + sbrAlcoves.length - 1) % sbrAlcoves.length;
+                const prevAlcove = sbrAlcoves[prevIdx];
 
                 return `
                   <div
@@ -1368,7 +1376,7 @@
                       >
                         <img
                           src="${alcove.rightImg}"
-                          alt="${alcove.title} 右半頁 (X.2)"
+                          alt="${alcove.title} 右半頁 (${alcove.stage})"
                           class="w-full h-full object-cover object-left select-none pointer-events-none"
                         />
                         <div
@@ -1398,7 +1406,7 @@
                       </div>
                     </div>
 
-                    <!-- ==================== 背面（左側頁）：X.1 左半邊 ==================== -->
+                    <!-- ==================== 背面（左側頁）：對應跨頁的 X.1 左半邊 ==================== -->
                     <div
                       class="star-face-back absolute inset-0"
                       style="transform: rotateY(180deg) translateZ(1.5px);"
@@ -1408,8 +1416,8 @@
                         style="transform: translateZ(0px);"
                       >
                         <img
-                          src="${alcove.leftImg}"
-                          alt="${alcove.title} 左半頁 (X.1)"
+                          src="${prevAlcove.leftImg}"
+                          alt="${prevAlcove.title} 左半頁 (${prevAlcove.stage})"
                           class="w-full h-full object-cover object-right select-none pointer-events-none"
                         />
                         <div
@@ -1423,7 +1431,7 @@
                         style="transform: translateZ(6px);"
                       >
                         <img
-                          src="${alcove.leftImg}"
+                          src="${prevAlcove.leftImg}"
                           alt=""
                           class="w-full h-full object-cover object-right select-none"
                         />
@@ -1434,7 +1442,7 @@
                         style="transform: translateZ(12px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 left-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                          ${alcove.stage}
+                          ${prevAlcove.stage}
                         </span>
                       </div>
                     </div>
