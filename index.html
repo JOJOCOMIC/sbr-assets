@@ -909,7 +909,7 @@
         verticalLabel: '致敬傑洛',
         title: '「第 5 堂課就是這個了——謝謝你，傑洛。」即刻鎖定您的典藏套組',
         subtitle: 'FINAL STAGE — CLAIM YOUR COLLECTOR BOX SET & 3D STAR CARD',
-        scriptCaption: '【終章旁白】「跨越 6,000 公里的風沙與淚水，這場名為《飆馬野郎》的冒險永不落幕。現在就點擊下方按鈕，將全套 24 卷與『黃金迴轉 3D 五角立體卡』帶回您的書架！」',
+        scriptCaption: '【終章旁白】「跨越 6,000 公里的風沙與淚水，這場名為《飆馬野郎》的冒險永不落幕。現在就點擊下方按鈕，將全套 24 卷與『黃金迴轉 3D 五角立體星書卡』帶回您的書架！」',
         description: '現在預購全套愛藏版即贈「360° 五角立體星書卡」，還可前往分頁二參加「GO! GO! GO! GOLD! GOLD!」拍攝黃金比例圖片領取 HK$ 120 折扣碼！所有套裝皆採用防撞氣柱箱與防水牛皮紙雙重加固包裝。',
         medium: '全套 24 卷 ＋ 3D 五角立體星書卡 ＋ 順豐保價配送',
         year: '預購即贈 3D 立體卡｜活動可再折 HK$ 120',
@@ -1275,12 +1275,8 @@
 
     /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
-     * 每一片書頁具有正反雙面：
-     * - 正面（右側頁）＝ 當前圖片的「左半邊」
-     * - 背面（左側頁）＝ 上一張圖片的「右半邊」
-     * 翻開任意兩片書頁之間時，左頁（前一片背面＝上一張右半邊）與右頁（當前正面＝這張左半邊）在書脊無縫對接！
      */
-function renderInteractive3DStarCard() {
+    function renderInteractive3DStarCard() {
       const sbrAlcoves = [
         {
           stage: '1/5',
@@ -1349,8 +1345,6 @@ function renderInteractive3DStarCard() {
 
               ${sbrAlcoves.map((alcove, wIdx) => {
                 const baseAngle = wIdx * 72;
-                const nextIdx = (wIdx + 1) % sbrAlcoves.length;
-                const nextAlcove = sbrAlcoves[nextIdx];
 
                 return `
                   <div
@@ -1358,34 +1352,34 @@ function renderInteractive3DStarCard() {
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
                   >
-                    <!-- ==================== 正面（右側頁）：顯示當前圖片的「右半邊」 ==================== -->
+                    <!-- ==================== 正面（右側頁）：顯示當前圖片右半邊並完整貼合邊框 ==================== -->
                     <div
                       class="star-face-front absolute inset-0"
                       style="transform: translateZ(1.5px);"
                     >
                       <div
-                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F4F6F9] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
+                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F8FAFC] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
                         style="transform: translateZ(0px);"
                       >
                         <img
                           src="${alcove.img}"
                           alt=""
-                          class="absolute top-0 left-[-255%] w-[405%] max-w-none h-full object-fill select-none pointer-events-none"
+                          class="absolute top-0 left-[-115%] w-[215%] max-w-none h-full object-cover select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.22) 0%, rgba(255,255,255,0.05) 30%, rgba(0,0,0,0.1) 100%);"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(255,255,255,0.04) 30%, rgba(0,0,0,0.1) 100%);"
                         ></div>
                       </div>
 
                       <div
-                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden pointer-events-none shadow-md"
-                        style="transform: translateZ(6px); clip-path: polygon(0% 8%, 85% 8%, 85% 92%, 0% 92%);"
+                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden pointer-events-none shadow-sm"
+                        style="transform: translateZ(6px);"
                       >
                         <img
                           src="${alcove.img}"
                           alt=""
-                          class="absolute top-0 left-[-255%] w-[405%] max-w-none h-full object-fill select-none"
+                          class="w-full h-full object-cover object-right select-none"
                         />
                       </div>
 
@@ -1399,34 +1393,34 @@ function renderInteractive3DStarCard() {
                       </div>
                     </div>
 
-                    <!-- ==================== 背面（左側頁）：顯示下一張圖片的「左半邊」 ==================== -->
+                    <!-- ==================== 背面（左側頁）：顯示當前圖片左半邊並完整貼合邊框 ==================== -->
                     <div
                       class="star-face-back absolute inset-0"
                       style="transform: rotateY(180deg) translateZ(1.5px);"
                     >
                       <div
-                        class="star-layer-back absolute inset-0 rounded-l-md bg-[#F4F6F9] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
+                        class="star-layer-back absolute inset-0 rounded-l-md bg-[#F8FAFC] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
                         style="transform: translateZ(0px);"
                       >
                         <img
-                          src="${nextAlcove.img}"
+                          src="${alcove.img}"
                           alt=""
-                          class="absolute top-0 left-[-50%] w-[405%] max-w-none h-full object-fill select-none pointer-events-none"
+                          class="absolute top-0 left-0 w-[215%] max-w-none h-full object-cover select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.05) 70%, rgba(0,0,0,0.22) 100%);"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.04) 70%, rgba(0,0,0,0.2) 100%);"
                         ></div>
                       </div>
 
                       <div
-                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden pointer-events-none shadow-md"
-                        style="transform: translateZ(6px); clip-path: polygon(15% 8%, 100% 8%, 100% 92%, 15% 92%);"
+                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden pointer-events-none shadow-sm"
+                        style="transform: translateZ(6px);"
                       >
                         <img
-                          src="${nextAlcove.img}"
+                          src="${alcove.img}"
                           alt=""
-                          class="absolute top-0 left-[-50%] w-[405%] max-w-none h-full object-fill select-none"
+                          class="w-full h-full object-cover object-left select-none"
                         />
                       </div>
 
@@ -1435,7 +1429,7 @@ function renderInteractive3DStarCard() {
                         style="transform: translateZ(12px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 left-1 bg-obsidian/90 text-parchment font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                          ${nextAlcove.stage}
+                          ${alcove.stage}
                         </span>
                       </div>
                     </div>
@@ -1468,7 +1462,7 @@ function renderInteractive3DStarCard() {
         </div>
       `;
     }
-    
+
     function switchMobileStage3Tab(tabNum) {
       catalog.mobileStage3Tab = tabNum;
       const currentChapter = state.activeIndex;
@@ -1810,8 +1804,8 @@ function renderInteractive3DStarCard() {
       const fronts = document.querySelectorAll('.star-layer-front');
 
       backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-14px' : '0px'})`; });
-      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '7px'})`; });
-      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '44px' : '14px'})`; });
+      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '6px'})`; });
+      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '44px' : '12px'})`; });
     }
 
     function rotateStarToWing(wingIdx) {
