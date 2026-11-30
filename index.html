@@ -1379,14 +1379,14 @@ style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
 ></div>
 
 <div
-class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden bg-parchment shadow-sm"
+class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden bg-parchment shadow-sm flex items-center justify-center"
 style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
 >
 <img
 src="${alcove.rightImg}"
 alt="${alcove.title} (${frontLabel})"
-style="transform: scale(2); transform-origin: center center;"
-class="w-full h-full object-cover object-center select-none pointer-events-none"
+style="width: 200%; max-width: none; transform: scale(2); transform-origin: center center;"
+class="h-full object-cover object-center select-none pointer-events-none"
 />
 <div
 class="absolute inset-0 pointer-events-none"
@@ -1415,14 +1415,14 @@ style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
 ></div>
 
 <div
-class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden bg-parchment shadow-sm"
+class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden bg-parchment shadow-sm flex items-center justify-center"
 style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
 >
 <img
 src="${nextAlcove.leftImg}"
 alt="${nextAlcove.title} (${backLabel})"
-style="transform: scale(2); transform-origin: center center;"
-class="w-full h-full object-cover object-center select-none pointer-events-none"
+style="width: 200%; max-width: none; transform: scale(2); transform-origin: center center;"
+class="h-full object-cover object-center select-none pointer-events-none"
 />
 <div
 class="absolute inset-0 pointer-events-none"
