@@ -1277,45 +1277,45 @@
       }
     }
 
-    /**
+/**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
      */
     function renderInteractive3DStarCard() {
       const sbrAlcoves = [
         {
-          stage: '1/5',
+          spreadNum: 1,
           title: '聖地牙哥起跑',
           sub: 'San Diego Beach',
-          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.1.png',
-          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.2.png'
+          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing1.1.png',
+          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing1.2.png'
         },
         {
-          stage: '2/5',
+          spreadNum: 2,
           title: '牙 ACT4 無限迴轉',
           sub: 'Tusk ACT4',
-          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.1.png',
-          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.2.png'
+          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing2.1.png',
+          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing2.2.png'
         },
         {
-          stage: '3/5',
+          spreadNum: 3,
           title: '雪原的鐵球破壞者',
           sub: 'Snowfield Battle',
-          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.1.png',
-          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.2.png'
+          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing3.1.png',
+          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing3.2.png'
         },
         {
-          stage: '4/5',
+          spreadNum: 4,
           title: '真實的男人世界',
           sub: 'True Man’s World',
-          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.1.png',
-          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.2.png'
+          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing4.1.png',
+          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing4.2.png'
         },
         {
-          stage: '5/5',
+          spreadNum: 5,
           title: '聖人遺體與覺醒',
           sub: "Saint's Corpse",
-          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.1.png',
-          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.2.png'
+          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing5.1.png',
+          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing5.2.png'
         }
       ];
 
@@ -1344,7 +1344,7 @@
           </div>
 
           <div id="star-3d-stage" class="star-stage relative w-full flex-1 flex items-center justify-center my-0.5 cursor-ew-resize" title="左右拖曳旋轉 360° 黃金迴轉五角星書卡">
-            <div id="star-assembly" class="star-assembly relative w-28 h-32 sm:w-44 sm:h-52 flex items-center justify-center" style="transform: rotateX(10deg) rotateY(${catalog.starRotationY}deg);">
+            <div id="star-assembly" class="star-assembly ${catalog.starExploded ? 'star-exploded' : ''} relative w-28 h-32 sm:w-44 sm:h-52 flex items-center justify-center" style="transform: rotateX(10deg) rotateY(${catalog.starRotationY}deg);">
               <!-- 中央裝訂書脊 -->
               <div class="absolute w-2.5 h-32 sm:w-3 sm:h-52 bg-gradient-to-r from-obsidian via-jojoGold to-obsidian border border-obsidian rounded-sm shadow-md z-20 flex flex-col items-center justify-between py-1.5 sm:py-2">
                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-parchment"></span>
@@ -1354,10 +1354,10 @@
 
               ${sbrAlcoves.map((alcove, wIdx) => {
                 const baseAngle = wIdx * 72;
-                // Wing wIdx 的正面（右側頁）顯示 wIdx 的 rightImg (X.2)
-                // Wing wIdx 的背面（左側頁）面向前一個跨頁，因此顯示 prevAlcove 的 leftImg (1.1 配 1.2)
-                const prevIdx = (wIdx + sbrAlcoves.length - 1) % sbrAlcoves.length;
-                const prevAlcove = sbrAlcoves[prevIdx];
+                const nextIdx = (wIdx + 1) % sbrAlcoves.length;
+                const nextAlcove = sbrAlcoves[nextIdx];
+                const frontLabel = `${alcove.spreadNum}.2`;
+                const backLabel = `${nextAlcove.spreadNum}.1`;
 
                 return `
                   <div
@@ -1365,18 +1365,18 @@
                     data-wing-index="${wIdx}"
                     style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
                   >
-                    <!-- ==================== 正面（右側頁）：X.2 右半邊 ==================== -->
+                    <!-- 正面（右側頁）：X.2 右半邊 -->
                     <div
                       class="star-face-front absolute inset-0"
                       style="transform: translateZ(1.5px);"
                     >
                       <div
                         class="star-layer-back absolute inset-0 rounded-r-md bg-[#F8FAFC] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
-                        style="transform: translateZ(0px);"
+                        style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
                       >
                         <img
                           src="${alcove.rightImg}"
-                          alt="${alcove.title} 右半頁 (${alcove.stage})"
+                          alt="${alcove.title} (${frontLabel})"
                           class="w-full h-full object-cover object-left select-none pointer-events-none"
                         />
                         <div
@@ -1387,7 +1387,7 @@
 
                       <div
                         class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden pointer-events-none shadow-sm"
-                        style="transform: translateZ(6px);"
+                        style="transform: translateZ(${catalog.starExploded ? '18px' : '0px'});"
                       >
                         <img
                           src="${alcove.rightImg}"
@@ -1398,26 +1398,26 @@
 
                       <div
                         class="star-layer-front absolute inset-0 rounded-r-md border-y-[6px] border-r-[6px] sm:border-y-[10px] sm:border-r-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(12px); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
+                        style="transform: translateZ(${catalog.starExploded ? '44px' : '0px'}); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 right-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                          ${alcove.stage}
+                          ${frontLabel}
                         </span>
                       </div>
                     </div>
 
-                    <!-- ==================== 背面（左側頁）：對應跨頁的 X.1 左半邊 ==================== -->
+                    <!-- 背面（左側頁）：X.1 左半邊 -->
                     <div
                       class="star-face-back absolute inset-0"
                       style="transform: rotateY(180deg) translateZ(1.5px);"
                     >
                       <div
                         class="star-layer-back absolute inset-0 rounded-l-md bg-[#F8FAFC] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
-                        style="transform: translateZ(0px);"
+                        style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
                       >
                         <img
-                          src="${prevAlcove.leftImg}"
-                          alt="${prevAlcove.title} 左半頁 (${prevAlcove.stage})"
+                          src="${nextAlcove.leftImg}"
+                          alt="${nextAlcove.title} (${backLabel})"
                           class="w-full h-full object-cover object-right select-none pointer-events-none"
                         />
                         <div
@@ -1428,10 +1428,10 @@
 
                       <div
                         class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden pointer-events-none shadow-sm"
-                        style="transform: translateZ(6px);"
+                        style="transform: translateZ(${catalog.starExploded ? '18px' : '0px'});"
                       >
                         <img
-                          src="${prevAlcove.leftImg}"
+                          src="${nextAlcove.leftImg}"
                           alt=""
                           class="w-full h-full object-cover object-right select-none"
                         />
@@ -1439,10 +1439,10 @@
 
                       <div
                         class="star-layer-front absolute inset-0 rounded-l-md border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(12px); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
+                        style="transform: translateZ(${catalog.starExploded ? '44px' : '0px'}); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 left-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
-                          ${prevAlcove.stage}
+                          ${backLabel}
                         </span>
                       </div>
                     </div>
