@@ -1280,7 +1280,7 @@
       }
     }
 
-  /**
+    /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
      */
     function renderInteractive3DStarCard() {
@@ -1385,7 +1385,8 @@
                         <img
                           src="${alcove.rightImg}"
                           alt="${alcove.title} (${frontLabel})"
-                          class="absolute top-1/2 left-0 -translate-y-1/2 w-[165%] h-[112%] max-w-none object-cover object-left select-none pointer-events-none"
+                          style="transform: scale(1.65, 1.12); transform-origin: left center;"
+                          class="w-full h-full object-cover object-left select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
@@ -1420,7 +1421,8 @@
                         <img
                           src="${nextAlcove.leftImg}"
                           alt="${nextAlcove.title} (${backLabel})"
-                          class="absolute top-1/2 right-0 -translate-y-1/2 w-[165%] h-[112%] max-w-none object-cover object-right select-none pointer-events-none"
+                          style="transform: scale(1.65, 1.12); transform-origin: right center;"
+                          class="w-full h-full object-cover object-right select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
