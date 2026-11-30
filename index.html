@@ -720,7 +720,7 @@ class="w-full py-3 sm:py-3.5 rounded-full bg-tuskMagenta hover:bg-obsidian text-
 
 <script>
 /**
-* Product Catalog & Pricing Configuration (HKD)
+- Product Catalog & Pricing Configuration (HKD)
 */
 const catalog = {
 bundles: [
@@ -987,7 +987,7 @@ btn1.className = 'flex-1 md:flex-none px-2 sm:px-4 py-1 sm:py-1.5 rounded-full t
 }
 
 /**
-* ==================== TAB 2: GO! GO! GO! GOLD! GOLD! STUDIO LOGIC ====================
+- ==================== TAB 2: GO! GO! GO! GOLD! GOLD! STUDIO LOGIC ====================
 */
 const photoStudio = {
 stream: null,
@@ -1281,7 +1281,7 @@ status.classList.remove('hidden');
 }
 
 /**
-* Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
+- Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
 */
 function renderInteractive3DStarCard() {
 const sbrAlcoves = [
@@ -1385,6 +1385,7 @@ style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
 <img
 src="${alcove.rightImg}"
 alt="${alcove.title} (${frontLabel})"
+style="transform: scale(2); transform-origin: center center;"
 class="w-full h-full object-cover object-center select-none pointer-events-none"
 />
 <div
@@ -1420,6 +1421,7 @@ style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
 <img
 src="${nextAlcove.leftImg}"
 alt="${nextAlcove.title} (${backLabel})"
+style="transform: scale(2); transform-origin: center center;"
 class="w-full h-full object-cover object-center select-none pointer-events-none"
 />
 <div
