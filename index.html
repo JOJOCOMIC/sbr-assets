@@ -114,10 +114,13 @@
     }
     .star-face-front,
     .star-face-back {
-      transform-style: preserve-3d;
-      -webkit-transform-style: preserve-3d;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
+    }
+    .star-exploded .star-face-front,
+    .star-exploded .star-face-back {
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
     }
     .star-layer-back,
     .star-layer-mid,
@@ -1277,7 +1280,7 @@
       }
     }
 
-/**
+    /**
      * Render Interactive 3D Star Carousel Pop-Up Card (Stage 02)
      */
     function renderInteractive3DStarCard() {
@@ -1286,36 +1289,36 @@
           spreadNum: 1,
           title: '聖地牙哥起跑',
           sub: 'San Diego Beach',
-          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing1.1.png',
-          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing1.2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing1.2.png'
         },
         {
           spreadNum: 2,
           title: '牙 ACT4 無限迴轉',
           sub: 'Tusk ACT4',
-          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing2.1.png',
-          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing2.2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing2.2.png'
         },
         {
           spreadNum: 3,
           title: '雪原的鐵球破壞者',
           sub: 'Snowfield Battle',
-          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing3.1.png',
-          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing3.2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing3.2.png'
         },
         {
           spreadNum: 4,
           title: '真實的男人世界',
           sub: 'True Man’s World',
-          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing4.1.png',
-          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing4.2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing4.2.png'
         },
         {
           spreadNum: 5,
           title: '聖人遺體與覺醒',
           sub: "Saint's Corpse",
-          leftImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing5.1.png',
-          rightImg: 'https://raw.githubusercontent.com/cheungpakhin306-gif/sbr-assets/refs/heads/main/wing5.2.png'
+          leftImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.1.png',
+          rightImg: 'https://raw.githubusercontent.com/JOJOCOMIC/sbr-assets/refs/heads/main/wing5.2.png'
         }
       ];
 
@@ -1363,42 +1366,36 @@
                   <div
                     class="star-wing absolute left-1/2 top-1/2 -translate-y-1/2 w-[4.4rem] sm:w-[6.8rem] h-32 sm:h-52"
                     data-wing-index="${wIdx}"
-                    style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d;"
+                    style="transform: translateY(-50%) rotateY(${baseAngle}deg); transform-style: preserve-3d; -webkit-transform-style: preserve-3d;"
                   >
-                    <!-- 正面（右側頁）：X.2 右半邊 -->
+                    <!-- 正面（右側頁）：X.2 -->
                     <div
                       class="star-face-front absolute inset-0"
                       style="transform: translateZ(1.5px);"
                     >
                       <div
-                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F8FAFC] border-y border-r border-obsidian/35 shadow-md overflow-hidden"
+                        class="star-layer-back absolute inset-0 rounded-r-md bg-[#F8FAFC] border-y border-r border-obsidian/35 shadow-md"
                         style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
+                      ></div>
+
+                      <div
+                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden bg-parchment shadow-sm"
+                        style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
                       >
                         <img
                           src="${alcove.rightImg}"
                           alt="${alcove.title} (${frontLabel})"
-                          class="w-full h-full object-cover object-left select-none pointer-events-none"
+                          class="w-full h-full object-cover object-center select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.2) 0%, rgba(255,255,255,0.04) 30%, rgba(0,0,0,0.1) 100%);"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.18) 0%, rgba(255,255,255,0.03) 35%, rgba(0,0,0,0.08) 100%);"
                         ></div>
                       </div>
 
                       <div
-                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-0 right-[6px] sm:right-[10px] overflow-hidden pointer-events-none shadow-sm"
-                        style="transform: translateZ(${catalog.starExploded ? '18px' : '0px'});"
-                      >
-                        <img
-                          src="${alcove.rightImg}"
-                          alt=""
-                          class="w-full h-full object-cover object-left select-none"
-                        />
-                      </div>
-
-                      <div
                         class="star-layer-front absolute inset-0 rounded-r-md border-y-[6px] border-r-[6px] sm:border-y-[10px] sm:border-r-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(${catalog.starExploded ? '44px' : '0px'}); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
+                        style="transform: translateZ(${catalog.starExploded ? '44px' : '2px'}); box-shadow: inset -1px 0 0 rgba(18,16,21,0.35), 4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 right-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
                           ${frontLabel}
@@ -1406,40 +1403,34 @@
                       </div>
                     </div>
 
-                    <!-- 背面（左側頁）：X.1 左半邊 -->
+                    <!-- 背面（左側頁）：X.1 -->
                     <div
                       class="star-face-back absolute inset-0"
                       style="transform: rotateY(180deg) translateZ(1.5px);"
                     >
                       <div
-                        class="star-layer-back absolute inset-0 rounded-l-md bg-[#F8FAFC] border-y border-l border-obsidian/35 shadow-md overflow-hidden"
+                        class="star-layer-back absolute inset-0 rounded-l-md bg-[#F8FAFC] border-y border-l border-obsidian/35 shadow-md"
                         style="transform: translateZ(${catalog.starExploded ? '-14px' : '0px'});"
+                      ></div>
+
+                      <div
+                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden bg-parchment shadow-sm"
+                        style="transform: translateZ(${catalog.starExploded ? '18px' : '1px'});"
                       >
                         <img
                           src="${nextAlcove.leftImg}"
                           alt="${nextAlcove.title} (${backLabel})"
-                          class="w-full h-full object-cover object-right select-none pointer-events-none"
+                          class="w-full h-full object-cover object-center select-none pointer-events-none"
                         />
                         <div
                           class="absolute inset-0 pointer-events-none"
-                          style="background: linear-gradient(90deg, rgba(0,0,0,0.1) 0%, rgba(255,255,255,0.04) 70%, rgba(0,0,0,0.2) 100%);"
+                          style="background: linear-gradient(90deg, rgba(0,0,0,0.08) 0%, rgba(255,255,255,0.03) 65%, rgba(0,0,0,0.18) 100%);"
                         ></div>
                       </div>
 
                       <div
-                        class="star-layer-mid absolute top-[6px] bottom-[6px] sm:top-[10px] sm:bottom-[10px] left-[6px] sm:left-[10px] right-0 overflow-hidden pointer-events-none shadow-sm"
-                        style="transform: translateZ(${catalog.starExploded ? '18px' : '0px'});"
-                      >
-                        <img
-                          src="${nextAlcove.leftImg}"
-                          alt=""
-                          class="w-full h-full object-cover object-right select-none"
-                        />
-                      </div>
-
-                      <div
                         class="star-layer-front absolute inset-0 rounded-l-md border-y-[6px] border-l-[6px] sm:border-y-[10px] sm:border-l-[10px] border-[#F8FAFC] pointer-events-none"
-                        style="transform: translateZ(${catalog.starExploded ? '44px' : '0px'}); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
+                        style="transform: translateZ(${catalog.starExploded ? '44px' : '2px'}); box-shadow: inset 1px 0 0 rgba(18,16,21,0.35), -4px 6px 12px rgba(0,0,0,0.16);"
                       >
                         <span class="absolute bottom-1 left-1 bg-obsidian/90 text-jojoGold font-mono font-black text-[7px] sm:text-[9px] px-1 sm:px-1.5 py-0.2 rounded">
                           ${backLabel}
@@ -1812,13 +1803,17 @@
 
     function toggleStarExplode() {
       catalog.starExploded = !catalog.starExploded;
+      const assembly = document.getElementById('star-assembly');
+      if (assembly) {
+        assembly.classList.toggle('star-exploded', catalog.starExploded);
+      }
       const backs = document.querySelectorAll('.star-layer-back');
       const mids = document.querySelectorAll('.star-layer-mid');
       const fronts = document.querySelectorAll('.star-layer-front');
 
       backs.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '-14px' : '0px'})`; });
-      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '6px'})`; });
-      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '44px' : '12px'})`; });
+      mids.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '18px' : '1px'})`; });
+      fronts.forEach(el => { el.style.transform = `translateZ(${catalog.starExploded ? '44px' : '2px'})`; });
     }
 
     function rotateStarToWing(wingIdx) {
